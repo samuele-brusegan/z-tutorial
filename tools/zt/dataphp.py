@@ -30,6 +30,7 @@ def upsert_tutorial(meta: dict, register: bool = True) -> int | None:
         "        'title'    => %s,\n"
         "        'category' => %s,\n"
         "        'level'    => %s,\n"
+        "        'class'    => %s,\n"
         "        'desc'     => %s,\n"
         "        'tags'     => [%s],\n"
         "        'pages'    => %s,\n"
@@ -40,6 +41,7 @@ def upsert_tutorial(meta: dict, register: bool = True) -> int | None:
         php_str(meta.get("title", "")),
         php_str(meta.get("category", "altro")),
         php_str(meta.get("level", "medium")),
+        php_str(meta.get("classe") or "4IB"),
         php_str(meta.get("desc", "")),
         tags,
         php_str(meta.get("pages", "")),

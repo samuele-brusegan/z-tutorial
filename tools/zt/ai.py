@@ -53,7 +53,7 @@ PROVIDERS = {
 }
 
 PROMPT_TEMPLATE = """\
-Sei un assistente didattico per studenti 4IB di un ITIS (informatica).
+Sei un assistente didattico per studenti 4IB e 5IB di un ITIS (informatica).
 Data questa nota Markdown, genera UN blocco quiz finale per un tutorial
 web interattivo. Rispondi SOLO con il blocco markdown, nient'altro.
 

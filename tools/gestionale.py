@@ -308,7 +308,7 @@ details.cfg .cfg-body{padding:0 1.1rem 1.1rem;border-top:1px solid var(--border)
 </style></head><body>
 <nav class="nav"><div class="nav-in">
   <a class="logo" href="/">&lt;/&gt; Gestionale</a>
-  <span class="badge">ITIS ZUCCANTE — 4IB</span>
+  <span class="badge">ITIS ZUCCANTE — 4IB · 5IB</span>
   <div class="nav-right">
     <button class="watch-pill" id="watchBtn" onclick="toggleWatch()"><span class="dot"></span><span id="watchTxt">Watch off</span></button>
     <button class="btn ghost" onclick="load()">↻ Aggiorna</button>

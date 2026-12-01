@@ -231,10 +231,11 @@ def _hero_html(meta: dict) -> str:
             h1 = (h1[:idx] + '<span class="highlight">' + h1[idx:end]
                   + '</span>' + h1[end:])
     sub = ('<p class="hero-sub">%s</p>' % desc) if desc else ""
+    badge = html.escape(str(meta.get("classe") or "4IB"))
     return (
         '<header class="hero" id="hero">'
-        '<div class="hero-badge">ITIS ZUCCANTE &mdash; 4IB</div>'
-        '<h1>%s</h1>%s</header>' % (h1, sub)
+        '<div class="hero-badge">ITIS ZUCCANTE &mdash; %s</div>'
+        '<h1>%s</h1>%s</header>' % (badge, h1, sub)
     )
 
 
@@ -259,6 +260,8 @@ def build_page(md_path: Path, notes_dirs) -> tuple[str, dict]:
     meta.setdefault("level", "medium")
     meta.setdefault("desc", "")
     meta.setdefault("tags", [])
+    classe = str(meta.get("classe") or meta.get("class") or "4IB").strip().upper()
+    meta["classe"] = "5IB" if classe.startswith("5") else "4IB"
     meta["slug"] = slug
     meta["file"] = "tutorials/%s.html" % slug
 
@@ -408,7 +411,7 @@ def build_page(md_path: Path, notes_dirs) -> tuple[str, dict]:
         </div>
 
         <footer class="footer">
-            <p>Tutorial per l'<strong>ITIS Zuccante</strong> di Mestre &mdash; 4IB &middot; 2026</p>
+            <p>Tutorial per l'<strong>ITIS Zuccante</strong> di Mestre &mdash; %s &middot; 2026</p>
             <p style="margin-top:.5rem;">Generato da Z-Tutorial tools</p>
         </footer>
     </div>
@@ -424,6 +427,7 @@ def build_page(md_path: Path, notes_dirs) -> tuple[str, dict]:
         _hero_html(meta),
         "\n        ".join(sections_html),
         max(total_pages, 1),
+        html.escape(str(meta.get("classe") or "4IB")),
     )
 
     doc = _copy_images(doc, note_dir, notes_dirs, slug)

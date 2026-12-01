@@ -149,10 +149,45 @@ $levelNames = [
         .meta-level.easy   { color: #3fb950; border-color: #3fb95044; background: #3fb95012; }
         .meta-level.medium { color: var(--js-yellow); border-color: #f7df1e44; background: #f7df1e12; }
         .meta-level.hard   { color: var(--c-red); border-color: #f8514944; background: #f8514912; }
+        .meta-class {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.62rem;
+            font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 999px;
+            border: 1px solid var(--border); color: var(--text-muted);
+        }
+        .meta-class.cls-4ib { color: var(--c-blue); border-color: #58a6ff44; background: #58a6ff12; }
+        .meta-class.cls-5ib { color: var(--c-purple); border-color: #bc8cff44; background: #bc8cff12; }
         .meta-pages {
             margin-left: auto; font-family: 'JetBrains Mono', monospace;
             font-size: 0.62rem; color: var(--text-muted);
         }
+        .search-wrap {
+            max-width: 1200px; margin: 0 auto 1.25rem; padding: 0 1.5rem;
+            display: flex; justify-content: center;
+        }
+        .search-box {
+            width: 100%; max-width: 520px; display: flex; align-items: center; gap: 0.6rem;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 999px;
+            padding: 0.55rem 1.1rem; transition: border-color .2s;
+        }
+        .search-box:focus-within { border-color: var(--js-yellow); }
+        .search-box svg { flex: none; opacity: .5; }
+        .search-box input {
+            flex: 1; background: none; border: none; outline: none;
+            font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--text);
+        }
+        .search-box input::placeholder { color: var(--text-muted); }
+        .empty-msg {
+            display: none; text-align: center; color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+            padding: 3rem 1rem; grid-column: 1 / -1;
+        }
+        .empty-msg.show { display: block; }
+        .nav-link {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+            color: var(--text-muted); text-decoration: none; padding: 0.3rem 0.8rem;
+            border: 1px solid var(--border); border-radius: 999px; transition: all .2s;
+        }
+        .nav-link:hover { color: var(--js-yellow); border-color: var(--js-yellow); }
         .card.locked { opacity: .45; cursor: default; pointer-events: none; }
         .card.locked .card-title::after { content: ' \1F512'; font-size: 0.8rem; }
         @keyframes cardIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -165,7 +200,8 @@ $levelNames = [
     <nav class="nav">
         <div class="nav-inner">
             <a href="/" class="nav-logo">&lt;/&gt; Tutorial</a>
-            <span class="nav-badge">ITIS ZUCCANTE — 4IB</span>
+            <span class="nav-badge">ITIS ZUCCANTE — 4IB · 5IB</span>
+            <a href="/graph" class="nav-link" style="margin-left:auto">Grafo &#10517;</a>
         </div>
     </nav>
 
@@ -191,9 +227,18 @@ $levelNames = [
         <button class="filter-btn" data-filter="math">Matematica</button>
         <button class="filter-btn" data-filter="storia">Storia</button>
         <button class="filter-btn" data-filter="gpoi">GPOI</button>
+        <button class="filter-btn" data-filter="4IB">4IB</button>
+        <button class="filter-btn" data-filter="5IB">5IB</button>
         <button class="filter-btn" data-filter="easy">Facile</button>
         <button class="filter-btn" data-filter="medium">Medio</button>
         <button class="filter-btn" data-filter="hard">Difficile</button>
+    </div>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+            <input type="search" id="search" placeholder="Cerca per titolo, argomento o tag…" autocomplete="off">
+        </div>
     </div>
 
     <div class="grid" id="grid">
@@ -202,7 +247,9 @@ $levelNames = [
     $href  = $ready ? '/id/' . $t['id'] : '#';
 ?>
         <a href="<?= $href ?>" class="card<?= $ready ? '' : ' locked' ?>"
-           data-category="<?= $t['category'] ?>" data-level="<?= $t['level'] ?>">
+           data-category="<?= $t['category'] ?>" data-level="<?= $t['level'] ?>"
+           data-class="<?= $t['class'] ?? '4IB' ?>"
+           data-search="<?= htmlspecialchars(function_exists('mb_strtolower') ? mb_strtolower($t['title'] . ' ' . $t['desc'] . ' ' . implode(' ', $t['tags']) . ' ' . ($catNames[$t['category']] ?? $t['category'])) : strtolower($t['title'] . ' ' . $t['desc'] . ' ' . implode(' ', $t['tags']) . ' ' . ($catNames[$t['category']] ?? $t['category']))) ?>">
             <div class="card-header">
                 <span class="card-category <?= $t['category'] ?>">
                     <?= htmlspecialchars($catNames[$t['category']] ?? $t['category']) ?>
@@ -217,33 +264,59 @@ $levelNames = [
                 <span class="meta-level <?= $t['level'] ?>">
                     <?= htmlspecialchars($levelNames[$t['level']] ?? $t['level']) ?>
                 </span>
+                <span class="meta-class <?= strtolower($t['class'] ?? '4IB') === '5ib' ? 'cls-5ib' : 'cls-4ib' ?>">
+                    <?= htmlspecialchars($t['class'] ?? '4IB') ?>
+                </span>
                 <span class="meta-pages"><?= htmlspecialchars($t['pages']) ?></span>
             </div>
         </a>
 <?php endforeach; ?>
+        <p class="empty-msg" id="empty-msg">Nessun appunto trovato — prova un'altra ricerca.</p>
     </div>
 
     <footer style="text-align:center;padding:2rem 0 1rem;color:var(--text-muted);font-size:.8rem;">
-        <p>ITIS C. Zuccante — Mestre &middot; 4IB &middot; 2026</p>
+        <p>ITIS C. Zuccante — Mestre &middot; 4IB · 5IB &middot; 2026</p>
     </footer>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const filterBtns = document.querySelectorAll('.filter-btn');
             const cards = document.querySelectorAll('.card');
+            const searchInput = document.getElementById('search');
+            const emptyMsg = document.getElementById('empty-msg');
+            let filter = 'all';
+            let query = '';
+
+            function applyFilters() {
+                let visible = 0;
+                cards.forEach((card, i) => {
+                    const cat = card.dataset.category;
+                    const lvl = card.dataset.level;
+                    const cls = card.dataset.class;
+                    const matchFilter = filter === 'all'
+                        || filter === cat || filter === lvl || filter === cls;
+                    const matchQuery = !query || card.dataset.search.includes(query);
+                    const show = matchFilter && matchQuery;
+                    card.style.display = show ? '' : 'none';
+                    if (show) {
+                        visible++;
+                        card.style.animationDelay = (visible * 0.04) + 's';
+                    }
+                });
+                emptyMsg.classList.toggle('show', visible === 0);
+            }
+
             filterBtns.forEach(btn => {
                 btn.addEventListener('click', () => {
                     filterBtns.forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
-                    const filter = btn.dataset.filter;
-                    cards.forEach((card, i) => {
-                        const cat = card.dataset.category;
-                        const lvl = card.dataset.level;
-                        const show = (filter === 'all' || filter === cat || filter === lvl);
-                        card.style.display = show ? '' : 'none';
-                        if (show) card.style.animationDelay = (i * 0.05) + 's';
-                    });
+                    filter = btn.dataset.filter;
+                    applyFilters();
                 });
+            });
+            searchInput.addEventListener('input', () => {
+                query = searchInput.value.trim().toLowerCase();
+                applyFilters();
             });
         });
     </script>

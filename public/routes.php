@@ -17,3 +17,8 @@ $router->add('/id/{id}', function ($params) use ($tutorials) {
 $router->add('/id', function ($params) {
     require BASE_PATH . '/views/home.php';
 });
+
+// Grafo delle note (force-directed)
+$router->add('/graph', function () use ($tutorials) {
+    require BASE_PATH . '/views/graph.php';
+});

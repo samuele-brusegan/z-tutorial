@@ -1,6 +1,6 @@
 # Z-Tutorial
 
-Hub di tutorial interattive per studenti **4IB** dell'ITIS C. Zuccante di Mestre.
+Hub di tutorial interattive per studenti **4IB e 5IB** dell'ITIS C. Zuccante di Mestre.
 
 ## 📚 Contenuto
 
@@ -31,6 +31,7 @@ URL: http://z-tutorial/
 ├── views/                      # Template PHP
 │   ├── home.php
 │   ├── tutorial.php
+│   ├── graph.php
 │   └── 404.php
 └── public/                     # Document root
     ├── index.php               # Front controller
@@ -68,4 +69,5 @@ speciali. Dettagli in CLAUDE.md.
 - Dark theme (#0d1117)
 - Font: Space Mono (heading), JetBrains Mono (code), DM Sans (body)
 - Accenti diretti (è, à, ù, ì, é)
-- Badge: "ITIS ZUCCANTE — 4IB"
+- Badge: "ITIS ZUCCANTE — 4IB · 5IB"
+- `/graph` → mappa interattiva (force-directed) dei collegamenti tra appunti
