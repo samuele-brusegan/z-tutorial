@@ -103,4 +103,14 @@ $tutorials = [
         'pages'    => '6 pagine',
         'file'     => 'tutorials/matematica.html',
     ],
+    [
+        'id'       => 10,
+        'title'    => 'Era Giolittiana — Storia',
+        'category' => 'storia',
+        'level'    => 'medium',
+        'desc'     => 'Giolitti, il progresso moderato, la guerra di Libia, suffragio 1912, questione meridionale e timeline 1893-1914.',
+        'tags'     => ['Giolitti', 'Libia', 'trasformismo', 'storia'],
+        'pages'    => 'riepilogo',
+        'file'     => 'tutorials/storia-giolitti.html',
+    ],
 ];

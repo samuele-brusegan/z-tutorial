@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Era Giolittiana — Storia, 5ª Superiore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark:#0d1117; --bg-card:#161b22; --border:#30363d;
+            --text:#e6edf3; --text-muted:#8b949e;
+            --js-yellow:#f7df1e; --c-blue:#58a6ff; --c-green:#3fb950;
+            --c-purple:#bc8cff; --c-orange:#ffa657; --c-red:#f85149; --c-pink:#ff7b72;
+        }
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:'DM Sans',sans-serif;background:var(--bg-dark);color:var(--text);line-height:1.7;min-height:100vh}
+        .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:#0d1117dd;backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:.75rem 0}
+        .nav-inner{max-width:1100px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;gap:1.5rem}
+        .nav-logo{font-family:'Space Mono',monospace;font-weight:700;font-size:1.1rem;color:var(--js-yellow);text-decoration:none;white-space:nowrap}
+        .nav-back{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--text-muted);text-decoration:none;margin-left:-.5rem;opacity:.7}
+        .nav-back:hover{color:var(--js-yellow)}
+        .container{max-width:1100px;margin:0 auto;padding:0 1.5rem 4rem}
+        .hero{padding:7rem 0 2.5rem;text-align:center}
+        .hero-badge{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--bg-dark);background:var(--js-yellow);padding:.2rem .7rem;border-radius:999px;font-weight:700;letter-spacing:.05em;display:inline-block;margin-bottom:1rem}
+        .hero h1{font-family:'Space Mono',monospace;font-size:clamp(1.7rem,4vw,2.6rem);font-weight:700;line-height:1.2}
+        .hero h1 .hl{color:var(--js-yellow)}
+        .hero-sub{margin-top:.8rem;font-size:1.05rem;color:var(--text-muted);max-width:620px;margin-left:auto;margin-right:auto}
+        .section{margin-top:3rem}
+        .section h2{font-family:'Space Mono',monospace;font-size:1.15rem;margin-bottom:1.2rem;display:flex;align-items:center;gap:.6rem}
+        .section h2::before{content:'';width:10px;height:10px;background:var(--js-yellow);border-radius:2px}
+        .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+        @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+        .card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.25rem}
+        .card h3{font-family:'Space Mono',monospace;font-size:.95rem;margin-bottom:.6rem}
+        .card ul{padding-left:1.2rem;font-size:.9rem}
+        .card li{margin-bottom:.35rem}
+        .card p{font-size:.9rem;color:var(--text-muted)}
+        .c-blue{border-left:4px solid var(--c-blue)} .c-green{border-left:4px solid var(--c-green)}
+        .c-orange{border-left:4px solid var(--c-orange)} .c-red{border-left:4px solid var(--c-red)}
+        .c-purple{border-left:4px solid var(--c-purple)} .c-pink{border-left:4px solid var(--c-pink)}
+        .h-blue{color:var(--c-blue)} .h-green{color:var(--c-green)} .h-orange{color:var(--c-orange)}
+        .h-red{color:var(--c-red)} .h-purple{color:var(--c-purple)} .h-pink{color:var(--c-pink)} .h-yellow{color:var(--js-yellow)}
+        /* timeline */
+        .tl{position:relative;padding-left:2.2rem}
+        .tl::before{content:'';position:absolute;left:.6rem;top:.3rem;bottom:.3rem;width:3px;background:linear-gradient(var(--c-blue),var(--js-yellow),var(--c-red));border-radius:2px}
+        .ev{position:relative;padding-bottom:1.1rem}
+        .ev::before{content:'';position:absolute;left:-1.75rem;top:.55rem;width:12px;height:12px;border-radius:50%;background:var(--c-green);border:3px solid var(--bg-dark)}
+        .ev.blue::before{background:var(--c-blue)} .ev.gold::before{background:var(--js-yellow)}
+        .ev.red::before{background:var(--c-red)} .ev.pink::before{background:var(--c-pink)}
+        .ev b{display:block;font-size:.95rem}
+        .ev span{font-size:.85rem;color:var(--text-muted)}
+        /* mind map */
+        .mind{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;text-align:center}
+        .core{background:var(--js-yellow);color:#000;font-weight:700;padding:.55rem 1.2rem;border-radius:999px;font-family:'Space Mono',monospace}
+        .node{background:var(--bg-card);border:1px solid var(--border);padding:.45rem .85rem;border-radius:999px;font-size:.82rem}
+        .node.ok{border-color:var(--c-green);color:var(--c-green)}
+        .node.mid{border-color:var(--js-yellow);color:var(--js-yellow)}
+        .node.bad{border-color:var(--c-red);color:var(--c-red)}
+        .arrow{color:var(--text-muted);font-size:.8rem}
+        /* bars */
+        .bars{display:flex;align-items:flex-end;gap:10px;height:120px;padding-top:8px}
+        .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+        .bar .v{font-size:.72rem;color:var(--text-muted);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+        .bar .col{width:100%;border-radius:6px 6px 0 0}
+        .b1{background:var(--c-blue)} .b2{background:var(--js-yellow)} .b3{background:var(--c-green)} .b4{background:var(--c-purple)}
+        .bar .l{font-size:.68rem;color:var(--text-muted);margin-top:6px;text-align:center}
+        .vs{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+        @media(max-width:640px){.vs{grid-template-columns:1fr}}
+        .q{background:var(--bg-card);border:1px dashed var(--js-yellow);border-radius:14px;padding:1.1rem 1.25rem;font-size:.9rem}
+        .q li{margin-bottom:.5rem}
+        .badge{display:inline-block;background:var(--js-yellow);color:#000;font-size:.65rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-left:6px;font-family:'JetBrains Mono',monospace}
+        .mnemonic{text-align:center;font-size:1.05rem}
+        .mnemonic b{color:var(--js-yellow)}
+        .ev{min-height:84px;padding-left:88px;padding-bottom:1.2rem}
+        .ev::after,.visual-card::before{content:'';display:block;background-image:url('/assets/img/giolitti/storia-griglia.png');background-size:400% 300%;background-repeat:no-repeat;border-radius:8px;aspect-ratio:1 / 1}
+        .ev::after{position:absolute;left:0;top:0;width:72px;height:auto}
+        .visual-card::before{width:min(100%, 150px);height:auto;margin-bottom:1rem}
+        .ev:nth-child(1)::after{background-position:0% 0%}.ev:nth-child(2)::after{background-position:33.333% 0%}.ev:nth-child(3)::after{background-position:66.667% 0%}.ev:nth-child(4)::after{background-position:100% 0%}.ev:nth-child(5)::after{background-position:0% 50%}.ev:nth-child(6)::after{background-position:33.333% 50%}.ev:nth-child(7)::after{background-position:66.667% 50%}.ev:nth-child(8)::after{background-position:100% 50%}
+        .visual-card.mediazione::before{background-position:0% 100%}.visual-card.contraddizioni::before{background-position:33.333% 100%}.visual-card.nord::before{background-position:66.667% 100%}.visual-card.sud::before{background-position:100% 100%}
+        .section p b,.section li b,.ev span b{color:var(--js-yellow)}
+        @media(max-width:480px){.ev{padding-left:78px;min-height:74px}.ev::after{width:60px;height:auto}.visual-card::before{width:min(100%, 120px)}}
+        .detail-visuals{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0}
+        .detail-visuals figure{margin:0;flex:1 1 145px;max-width:210px;color:var(--text-muted);font-size:.78rem;line-height:1.4}
+        .detail-image{width:100%;aspect-ratio:1;background-image:url('/assets/img/giolitti/approfondimenti.png');background-size:400% 200%;background-repeat:no-repeat;border-radius:10px;border:1px solid var(--border)}
+        .detail-visuals figcaption{padding:.35rem 0}
+        footer{margin-top:4rem;text-align:center;color:var(--text-muted);font-size:.8rem}
+    </style>
+</head>
+<body>
+
+<nav class="nav">
+    <div class="nav-inner">
+        <a href="/" class="nav-logo">&lt;/&gt; Tutorial</a>
+        <a href="/" class="nav-back">&larr; Tutti</a>
+    </div>
+</nav>
+
+<div class="container">
+    <header class="hero">
+        <div class="hero-badge">ITIS ZUCCANTE — 4IB · STORIA</div>
+        <h1>L'era <span class="hl">giolittiana</span></h1>
+        <p class="hero-sub">Giovanni Giolitti, presidente del Consiglio 5 volte — il "progresso moderato" tra economia, riforme e questione meridionale.</p>
+    </header>
+
+    <figure class="section card" style="padding:0;overflow:hidden">
+        <img src="/assets/img/giolitti/italia-1910.png" alt="Illustrazione dell'Italia del primo Novecento: industrie, campagne ed emigrazione" style="width:100%;display:block" />
+        <figcaption style="padding:.7rem 1rem;color:var(--text-muted);font-size:.8rem">Illustrazione evocativa: un paese in trasformazione, segnato da forti squilibri territoriali.</figcaption>
+    </figure>
+    <section class="section">
+        <h2>La grande idea in 30 secondi</h2>
+        <div class="card"><p>Tra il 1901 e il 1914 Giolitti cerca di <b>integrare le masse nello Stato liberale</b> con riforme e mediazione. L'industria cresce, ma il divario tra Nord e Sud, il clientelismo e la guerra coloniale mostrano i limiti del suo progetto.</p></div>
+        <div class="mind" style="margin-top:1rem"><span class="node ok">Industria e riforme</span><span class="arrow">↔</span><span class="core">GIOLITTI</span><span class="arrow">↔</span><span class="node bad">Squilibri e conflitti</span></div>
+    </section>
+    <section class="section">
+        <h2>La linea del tempo</h2>
+        <div class="card tl">
+            <div class="ev blue"><b>1901 — Governo Zanardelli</b><span>Giolitti è ministro dell'Interno: inizia la fase comunemente detta età giolittiana.</span></div>
+            <div class="ev"><b>1903 — Giolitti presidente del Consiglio</b><span>Inizia il suo secondo governo; il primo era stato nel 1892–1893.</span></div>
+            <div class="ev gold"><b>1904 — Sciopero generale</b><span>Il governo evita una repressione generalizzata e lascia che la protesta si esaurisca.</span></div>
+            <div class="ev"><b>1905 — Ferrovie</b><span>La gestione della rete ferroviaria passa allo Stato.</span></div>
+            <div class="ev red"><b>1911–1912 — Guerra di Libia</b><span>L'Italia combatte contro l'Impero ottomano; il trattato di Losanna del 1912 non pone fine alla resistenza locale.</span></div>
+            <div class="ev gold"><b>1912 — Riforma elettorale</b><span>Il voto è esteso a molti più uomini; restano esclusi le donne e alcuni uomini sotto i 30 anni.</span></div>
+            <div class="ev"><b>1913 — Patto Gentiloni</b><span>Accordo elettorale tra candidati liberali e cattolici su impegni programmatici.</span></div>
+            <div class="ev pink"><b>1914 — Dimissioni</b><span>Giolitti lascia il governo a Salandra; la settimana rossa rivela tensioni profonde.</span></div>
+        </div>
+    </section>
+    <section class="section">
+        <h2>Come funziona il progetto giolittiano</h2>
+        <div class="grid2">
+            <div class="card c-green visual-card mediazione"><h3 class="h-green">Mediazione e riforme</h3><ul><li>Lo Stato dovrebbe restare neutrale nei conflitti di lavoro, se non minacciano l'ordine pubblico.</li><li>Leggi a tutela del lavoro femminile e minorile; sviluppo di assicurazioni e servizi pubblici.</li><li>Dialogo con i socialisti riformisti di Turati, che però rifiutò di entrare nel governo.</li></ul></div>
+            <div class="card c-red visual-card contraddizioni"><h3 class="h-red">Contraddizioni</h3><ul><li>La neutralità non fu applicata ovunque: nel Mezzogiorno vi furono anche repressioni violente.</li><li>Accuse di brogli, pressioni elettorali e clientelismo, soprattutto al Sud.</li><li>Il trasformismo costruiva maggioranze flessibili attraverso accordi parlamentari, indebolendo la chiarezza delle alternative politiche.</li></ul></div>
+        </div>
+    </section>
+    <section class="section">
+        <h2>Due Italie, uno stesso paese</h2>
+        <div class="grid2"><div class="card c-blue visual-card nord"><h3 class="h-blue">Nord industriale</h3><p>Il triangolo <b>Torino–Milano–Genova</b> concentra fabbriche e investimenti. Banche, protezionismo e <b>commesse statali</b> sostengono la crescita; aumentano anche organizzazione operaia e scioperi.</p></div><div class="card c-orange visual-card sud"><h3 class="h-orange">Mezzogiorno agricolo</h3><p>Latifondo, povertà e carenza di infrastrutture alimentano il divario. Le leggi speciali non risolvono i problemi strutturali; milioni di italiani emigrano, anche dal Nord.</p></div></div>
+    </section>
+    <section class="section">
+        <h2>Libia: cause → guerra → conseguenze</h2>
+        <div class="grid2"><div class="card c-purple"><h3 class="h-purple">Perché?</h3><p>Prestigio internazionale, pressioni nazionaliste e interessi economici. La propaganda presenta la colonia come opportunità per l'emigrazione.</p></div><div class="card c-red"><h3 class="h-red">Che cosa accade?</h3><p>La guerra costa molto e incontra una forte <b>resistenza libica</b>: il controllo effettivo del territorio resta limitato. La conquista alimenta nazionalismo e tensioni politiche interne.</p></div></div>
+    </section>
+    <section class="section">
+        <h2>Le distinzioni che valgono punti</h2>
+        <div class="card"><ul><li><b>Voto del 1912:</b> uomini alfabeti o con servizio militare dai 21 anni; anche analfabeti dai 30. Non è ancora suffragio universale senza condizioni.</li><li><b>Socialisti:</b> riformisti favorevoli a cambiamenti graduali; massimalisti orientati alla rivoluzione. Nel 1912 furono espulsi alcuni esponenti della destra socialista, non Turati.</li><li><b>Cattolici:</b> il patto Gentiloni del 1913 favorì candidati liberali disponibili a sostenere richieste cattoliche; non fu un'alleanza organica con tutti i cattolici.</li><li><b>Fine dell'età giolittiana:</b> 1914 non significa fine della carriera: Giolitti tornò al governo nel 1920–1921.</li></ul></div>
+    </section>
+    <section class="section">
+        <h2>1 · Dalla crisi di fine secolo alla svolta liberale</h2><div class="detail-visuals"><figure><div class="detail-image" role="img" aria-label="Illustrazione: Le proteste per il pane a fine secolo" style="background-position:0% 0%"></div><figcaption>Le proteste per il pane a fine secolo</figcaption></figure><figure><div class="detail-image" role="img" aria-label="Illustrazione: La stampa e il dibattito politico" style="background-position:33.333% 100%"></div><figcaption>La stampa e il dibattito politico</figcaption></figure></div>
+        <div class="card"><p>Alla fine dell'Ottocento l'Italia vive una grave tensione sociale. Nel 1898 l'aumento del prezzo del pane provoca proteste; a Milano il generale Bava Beccaris le reprime con l'esercito. Nel 1900 l'assassinio di Umberto I chiude simbolicamente questa stagione. Con il governo Zanardelli (1901), Giolitti, ministro dell'Interno, sostiene una linea diversa: le <b>organizzazioni dei lavoratori</b> sono una realtà con cui confrontarsi.</p><p><b>Il ragionamento:</b> <b>salari più alti</b> possono aumentare i consumi → un <b>mercato interno più ampio</b> sostiene l'industria → integrare i lavoratori può rafforzare lo <b>Stato liberale</b>. Non è socialismo: Giolitti vuole conservare le istituzioni liberali adattandole alla società di massa.</p></div>
+        <figure class="card" style="padding:0;overflow:hidden;margin-top:1rem"><img src="/assets/img/giolitti/sciopero.png" alt="Illustrazione di lavoratori riuniti davanti a una fabbrica durante uno sciopero" style="width:100%;display:block" loading="lazy"><figcaption style="padding:.7rem 1rem;color:var(--text-muted)">Ricostruzione illustrata: lavoratori e conflitto sociale nell'Italia industriale.</figcaption></figure>
+    </section>
+    <section class="section">
+        <h2>2 · Stato, sindacati e socialisti</h2><div class="detail-visuals"><figure><div class="detail-image" role="img" aria-label="Illustrazione: La scuola elementare nel primo Novecento" style="background-position:33.333% 0%"></div><figcaption>La scuola elementare nel primo Novecento</figcaption></figure></div>
+        <div class="grid2"><div class="card c-green"><h3>La neutralità</h3><p>In linea di principio lo Stato non deve schierarsi automaticamente con gli imprenditori negli scioperi economici. Le parti possono negoziare, purché sia rispettato l'ordine pubblico. Nel 1904, davanti al <b>primo sciopero generale nazionale</b>, Giolitti evita l'intervento militare generalizzato e indice elezioni che rafforzano i moderati.</p></div><div class="card c-red"><h3>I limiti</h3><p>La neutralità non è uniforme: nelle campagne e nel Mezzogiorno le forze dell'ordine reprimono anche duramente le proteste. Nel PSI Turati sostiene le riforme graduali; i rivoluzionari contestano la collaborazione con i governi borghesi. <b>Turati rifiuta</b> l'invito a entrare nel governo nel 1903, temendo una spaccatura del partito.</p></div></div>
+        <div class="card" style="margin-top:1rem"><h3>Riforme concrete</h3><p>Norme limitano il lavoro di donne e bambini; si sviluppano assicurazioni contro gli infortuni e forme di previdenza. Nel 1911 la legge Daneo-Credaro trasferisce allo Stato la gestione di molte scuole elementari comunali; nel 1912 nasce l'INA, legato al monopolio pubblico delle assicurazioni sulla vita. Sono passi avanti, non una tutela universale paragonabile a quella attuale.</p></div>
+    </section>
+    <section class="section">
+        <h2>3 · Il decollo industriale e il divario</h2><div class="detail-visuals"><figure><div class="detail-image" role="img" aria-label="Illustrazione: Banche e industria" style="background-position:66.667% 0%"></div><figcaption>Banche e industria</figcaption></figure><figure><div class="detail-image" role="img" aria-label="Illustrazione: La partenza degli emigranti" style="background-position:100% 0%"></div><figcaption>La partenza degli emigranti</figcaption></figure></div>
+        <div class="card"><p>Nel triangolo Torino–Milano–Genova crescono siderurgia, meccanica, elettricità e industria automobilistica. Le <b>banche miste</b> raccolgono risparmio e finanziano le imprese; lo Stato sostiene la domanda con commesse e protegge alcuni settori dalla concorrenza estera con dazi. Ferrovie e energia idroelettrica favoriscono i collegamenti e la produzione.</p><p>Il protezionismo aiuta alcune industrie e produttori, ma può aumentare i prezzi per i consumatori. Il Sud rimane prevalentemente agricolo, con grandi proprietà, bassi salari e infrastrutture insufficienti: non è immobile né uniforme, ma beneficia meno dell'industrializzazione. Le rimesse degli emigranti sostengono molte famiglie, mentre la partenza sottrae manodopera e separa comunità.</p></div>
+        <div class="q" style="margin-top:1rem"><b>Collegamento:</b> protezionismo + investimenti + commesse → crescita industriale → più operai e sindacati → necessità di nuove risposte politiche.</div>
+    </section>
+    <section class="section">
+        <h2>4 · Il potere e le sue critiche</h2><div class="detail-visuals"><figure><div class="detail-image" role="img" aria-label="Illustrazione: Parlamento e politica elettorale" style="background-position:0% 100%"></div><figcaption>Parlamento e politica elettorale</figcaption></figure></div>
+        <div class="card"><p>Giolitti costruisce maggioranze parlamentari variabili attraverso accordi tra gruppi liberali: questo metodo, collegato al <b>trasformismo</b> già presente nell'Ottocento, gli permette flessibilità ma rende meno riconoscibili programmi e opposizioni. Prefetti e notabili locali possono esercitare pressioni sugli elettori.</p><p>Lo storico meridionalista Gaetano Salvemini lo accusò di essere il <b>«ministro della malavita»</b>, denunciando il ricorso a clientele e violenze elettorali nel Mezzogiorno. È un giudizio polemico di un contemporaneo: per valutarlo, confronta l'accusa con le riforme e con il diverso trattamento dei conflitti sociali.</p></div>
+    </section>
+    <section class="section">
+        <h2>5 · La guerra di Libia e la crisi del sistema</h2><div class="detail-visuals"><figure><div class="detail-image" role="img" aria-label="Illustrazione: La costa di Tripoli" style="background-position:66.667% 100%"></div><figcaption>La costa di Tripoli</figcaption></figure><figure><div class="detail-image" role="img" aria-label="Illustrazione: La mobilitazione politica" style="background-position:100% 100%"></div><figcaption>La mobilitazione politica</figcaption></figure></div>
+        <figure class="card" style="padding:0;overflow:hidden;margin-bottom:1rem"><img src="/assets/img/giolitti/libia.png" alt="Illustrazione della costa libica e di navi all'epoca della guerra italo-ottomana" style="width:100%;display:block" loading="lazy"><figcaption style="padding:.7rem 1rem;color:var(--text-muted)">Ricostruzione illustrata della guerra coloniale; la resistenza delle popolazioni locali continuò dopo la pace.</figcaption></figure>
+        <div class="card"><p>Nel 1911 l'Italia attacca l'Impero ottomano, che governa Tripolitania e Cirenaica. Pesano la competizione tra potenze, la pressione nazionalista, interessi economici e il desiderio di prestigio. La propaganda descrive la Libia come terra disponibile per gli emigranti; questa immagine nasconde le condizioni reali e i diritti delle popolazioni locali.</p><p>La pace di Losanna del 1912 conclude la guerra con gli ottomani, ma la <b>resistenza libica</b> continua e la conquista effettiva dell'interno richiederà ancora anni di violenza coloniale. In Italia la guerra rafforza il nazionalismo e divide ulteriormente i socialisti. L'allargamento del voto e il patto Gentiloni mutano gli equilibri; nel 1914 Giolitti si dimette. La settimana rossa di giugno mostra la profondità dei conflitti. Lo scoppio della guerra europea cambia poi radicalmente il contesto.</p></div>
+    </section>
+    <section class="section"><h2>Fonti per approfondire</h2><div class="card"><ul><li><a href="https://www.treccani.it/enciclopedia/giovanni-giolitti_%28Dizionario-di-Storia%29/" style="color:var(--c-blue)">Treccani: Giolitti, Dizionario di storia</a></li><li><a href="https://www.treccani.it/enciclopedia/l-italia-dall-eta-giolittiana-alla-repubblica_%28Storia-della-civilta-europea-a-cura-di-Umberto-Eco%29/" style="color:var(--c-blue)">Treccani: dall'età giolittiana alla Repubblica</a></li></ul></div></section>
+    <section class="section">
+        <h2>Allenati per l'interrogazione</h2>
+        <div class="card q"><p>Prova a rispondere ad alta voce, poi apri la risposta.</p>
+        <details><summary>Perché Giolitti sceglie la mediazione negli scioperi?</summary><p>Ritiene che reprimere sistematicamente i lavoratori sia controproducente: salari migliori possono sostenere i consumi e integrare le masse nello Stato. La pratica però fu diseguale.</p></details>
+        <details><summary>Qual è la contraddizione della modernizzazione?</summary><p>La crescita industriale e alcune riforme convivono con <b>divario territoriale</b>, emigrazione, pratiche clientelari e repressioni.</p></details>
+        <details><summary>Che cosa cambia con la riforma elettorale?</summary><p>Si allarga molto l'elettorato maschile secondo età, alfabetizzazione e servizio militare; le donne restano escluse.</p></details>
+        <details><summary>Perché la guerra di Libia mette in difficoltà Giolitti?</summary><p>Rafforza il nazionalismo, costa molto e incontra resistenza; accentua inoltre le divisioni nel movimento socialista.</p></details></div>
+    </section>
+    <section class="section"><h2>Ripasso lampo</h2><div class="card mnemonic"><p><b>1901</b> mediazione → <b>1911</b> Libia → <b>1912</b> voto → <b>1913</b> Gentiloni → <b>1914</b> dimissioni</p></div></section>
+
+    <footer>
+        <p>ITIS C. Zuccante — Mestre · 4IB · 2026</p>
+    </footer>
+</div>
+
+</body>
+</html>

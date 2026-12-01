@@ -7,7 +7,7 @@ services:
   nginx:
     image: nginx:alpine
     ports:
-      - "80:80"
+      - "8083:80"
     volumes:
       - .:/var/www/html/z-tutorial
       - ./nginx/conf.d:/etc/nginx/conf.d
