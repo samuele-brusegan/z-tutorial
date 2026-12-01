@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoboDK Python API &mdash; Reference</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <style>
+        :root {
+            --robo-orange: #ff6a3d;
+            --robo-orange-soft: #ff6a3d22;
+            --robo-orange-line: #ff6a3d55;
+            --robo-steel: #58a6ff;
+            --robo-bg: #0d1117;
+        }
+        .nav-logo, .nav-links a:hover, .nav-links a.active, .hero h1 .highlight,
+        .section li code, .section p code { color: var(--robo-orange); }
+        .nav-links a:hover, .nav-links a.active { background: var(--robo-orange-soft); }
+        .hero-badge, .section-number { background: var(--robo-orange); color: #1a0a04; }
+        .hero h1 .highlight::after, .section::before { background: var(--robo-orange); }
+
+        .robo-tip {
+            background: #1a0e08; border-left: 3px solid var(--robo-orange);
+            padding: .85rem 1rem; border-radius: 6px; margin: 1rem 0;
+            display: flex; gap: .8rem; align-items: flex-start;
+        }
+        .robo-tip .tip-label {
+            background: var(--robo-orange); color: #1a0a04; font-weight: 700;
+            font-family: 'Space Mono', monospace; font-size: .7rem;
+            padding: .15rem .5rem; border-radius: 4px; flex-shrink: 0;
+        }
+        .robo-tip .tip-text { color: var(--text-muted); font-size: .92rem; }
+
+        /* Reference card: stile API docs */
+        .api-class {
+            border: 1px solid var(--border); border-radius: 10px;
+            background: #0d1117; padding: 1.1rem 1.2rem; margin: 1.2rem 0;
+        }
+        .api-class-header {
+            font-family: 'JetBrains Mono', monospace; font-size: 1rem;
+            color: var(--robo-orange); margin-bottom: .35rem;
+        }
+        .api-class-header .api-kw { color: var(--c-keyword); font-weight: 600; margin-right: .35rem; }
+        .api-class-desc { color: var(--text-muted); font-size: .9rem; margin-bottom: .9rem; }
+
+        .api-method {
+            border-top: 1px dashed var(--border); padding: .85rem 0; margin-top: .4rem;
+        }
+        .api-method:first-of-type { border-top: none; padding-top: 0; }
+        .api-sig {
+            font-family: 'JetBrains Mono', monospace; font-size: .85rem;
+            color: var(--text); margin-bottom: .35rem; line-height: 1.5;
+            word-break: break-word;
+        }
+        .api-sig .api-name { color: var(--c-func); font-weight: 700; }
+        .api-sig .api-param { color: var(--c-attr); }
+        .api-sig .api-default { color: var(--c-number); }
+        .api-sig .api-ret { color: var(--text-muted); }
+        .api-desc {
+            color: var(--text-muted); font-size: .88rem; margin: .2rem 0 .5rem; line-height: 1.55;
+        }
+        .api-params {
+            list-style: none; padding: 0; margin: .3rem 0 .2rem;
+            border-left: 2px solid var(--robo-orange-line); padding-left: .8rem;
+        }
+        .api-params li {
+            font-size: .82rem; color: var(--text-muted); margin-bottom: .2rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .api-params li b { color: var(--c-attr); font-weight: 600; }
+        .api-params li i { color: var(--c-string); font-style: normal; }
+
+        .api-toc {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem;
+            margin: 1rem 0 1.5rem;
+        }
+        .api-toc a {
+            border: 1px solid var(--border); border-radius: 6px;
+            padding: .55rem .7rem; background: #0d1117; text-decoration: none;
+            font-family: 'JetBrains Mono', monospace; font-size: .8rem;
+            color: var(--text); display: block; transition: all .15s;
+        }
+        .api-toc a:hover { border-color: var(--robo-orange); color: var(--robo-orange); }
+        .api-toc a small { display: block; color: var(--text-muted); font-size: .7rem; margin-top: .15rem; font-family: 'DM Sans', sans-serif; }
+
+        .api-table {
+            width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .88rem;
+        }
+        .api-table th, .api-table td {
+            border: 1px solid var(--border); padding: .5rem .65rem; vertical-align: top;
+        }
+        .api-table th { color: var(--text); background: #1c2128; text-align: left; font-family: 'Space Mono', monospace; }
+        .api-table td code { color: var(--robo-orange); }
+
+        .pill {
+            display: inline-block; font-family: 'JetBrains Mono', monospace;
+            font-size: .65rem; padding: .1rem .45rem; border-radius: 10px;
+            background: var(--robo-orange-soft); color: var(--robo-orange);
+            margin-left: .4rem; vertical-align: middle;
+        }
+        .pill.steel { background: #58a6ff22; color: var(--robo-steel); }
+
+        @media (max-width: 760px) {
+            .api-toc { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo" id="nav-home">RDK { py }</a>
+            <a href="/" class="nav-logo" style="margin-left:-0.5rem;opacity:.4;font-size:.8rem;">&larr; Tutti</a>
+            <div class="nav-links">
+                <a class="nav-link active" data-page="intro">Intro</a>
+                <a class="nav-link" data-page="robolink">Robolink</a>
+                <a class="nav-link" data-page="item">Item</a>
+                <a class="nav-link" data-page="robomath">robomath</a>
+                <a class="nav-link" data-page="esempi">Esempi</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="hero" id="hero">
+            <div class="hero-badge">ITIS ZUCCANTE &mdash; 4IB &middot; ROBOTICA</div>
+            <h1>RoboDK Python API <span class="highlight">Reference</span></h1>
+            <p class="hero-sub">
+                Reference compatta delle classi principali della Python API di RoboDK:
+                <code>Robolink</code>, <code>Item</code> e il modulo <code>robomath</code>.
+                Metodi, parametri tipati, valori di ritorno ed esempi pronti.
+            </p>
+        </header>
+
+        <!-- ===================== PAGINA 1: INTRO ===================== -->
+        <section class="section page" id="page-intro" data-index="1">
+            <div class="section-number">1</div>
+            <h2>Introduzione e setup</h2>
+            <p>
+                RoboDK è un simulatore di robot industriali. La sua <b>Python API</b> permette di
+                controllare la simulazione (o il robot reale) tramite un canale di comunicazione
+                con la stazione RoboDK in esecuzione. La libreria si chiama <code>robodk</code> e
+                contiene tre moduli centrali.
+            </p>
+
+            <table class="api-table">
+                <thead><tr><th>Modulo</th><th>Cosa contiene</th><th>Import</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td><code>robodk.robolink</code></td>
+                        <td>Classe <code>Robolink</code> (connessione alla stazione) e classe <code>Item</code> (qualsiasi oggetto della stazione: robot, target, frame, programma, tool).</td>
+                        <td><code>from robodk.robolink import *</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>robodk.robomath</code></td>
+                        <td>Matematica per la robotica: matrici di trasformazione 4&times;4 (<code>Mat</code>), conversioni euleriane, traslazioni e rotazioni.</td>
+                        <td><code>from robodk.robomath import *</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>robodk.robodialogs</code></td>
+                        <td>Finestre di dialogo per input utente, scelta file, messaggi.</td>
+                        <td><code>from robodk.robodialogs import *</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Installazione</h3>
+            <div class="code-block">
+                <div class="code-header"><div class="dots"><span></span><span></span><span></span></div>terminale</div>
+                <pre><span class="cm"># RoboDK installa automaticamente la libreria, ma puoi forzare con pip</span>
+<span class="at">pip install robodk</span>
+
+<span class="cm"># Verifica veloce</span>
+<span class="at">python -c "from robodk.robolink import Robolink; print(Robolink().Version())"</span></pre>
+            </div>
+
+            <h3>Primo script: connessione</h3>
+            <div class="code-block">
+                <div class="code-header"><div class="dots"><span></span><span></span><span></span></div>hello_robodk.py</div>
+                <pre><span class="kw">from</span> robodk.robolink <span class="kw">import</span> <span class="fn">*</span>      <span class="cm"># Robolink, Item, costanti ITEM_TYPE_*</span>
+<span class="kw">from</span> robodk.robomath <span class="kw">import</span> <span class="fn">*</span>      <span class="cm"># Mat, transl, rotz, ...</span>
+
+RDK = <span class="fn">Robolink</span>()                     <span class="cm"># apre il canale verso RoboDK</span>
+robot = RDK.<span class="fn">Item</span>(<span class="str">''</span>, ITEM_TYPE_ROBOT) <span class="cm"># primo robot disponibile</span>
+
+<span class="kw">if</span> <span class="kw">not</span> robot.<span class="fn">Valid</span>():
+    <span class="kw">raise</span> <span class="fn">Exception</span>(<span class="str">'Nessun robot in stazione'</span>)
+
+<span class="fn">print</span>(<span class="str">'Robot trovato:'</span>, robot.<span class="fn">Name</span>())
+<span class="fn">print</span>(<span class="str">'Posizione corrente:'</span>, robot.<span class="fn">Pose</span>())</pre>
+            </div>
+
+            <div class="robo-tip">
+                <span class="tip-label">NOTA</span>
+                <span class="tip-text">
+                    Tutti gli <code>Item</code> sono <b>handle</b> a oggetti della stazione: se cancelli
+                    un oggetto in RoboDK l'handle diventa invalido. Controlla sempre con
+                    <code>item.Valid()</code> prima di usarlo.
+                </span>
+            </div>
+
+            <h3>Costanti più usate</h3>
+            <table class="api-table">
+                <thead><tr><th>Costante</th><th>Significato</th></tr></thead>
+                <tbody>
+                    <tr><td><code>ITEM_TYPE_ROBOT</code></td><td>Robot industriale</td></tr>
+                    <tr><td><code>ITEM_TYPE_FRAME</code></td><td>Sistema di riferimento</td></tr>
+                    <tr><td><code>ITEM_TYPE_TARGET</code></td><td>Punto bersaglio (cartesiano o giunti)</td></tr>
+                    <tr><td><code>ITEM_TYPE_PROGRAM</code></td><td>Programma robot</td></tr>
+                    <tr><td><code>ITEM_TYPE_TOOL</code></td><td>Tool / end-effector</td></tr>
+                    <tr><td><code>ITEM_TYPE_OBJECT</code></td><td>Oggetto / mesh / pezzo</td></tr>
+                    <tr><td><code>RUNMODE_SIMULATE</code></td><td>Esecuzione in simulazione</td></tr>
+                    <tr><td><code>RUNMODE_RUN_ROBOT</code></td><td>Esecuzione sul robot reale</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ===================== PAGINA 2: ROBOLINK ===================== -->
+        <section class="section page hidden" id="page-robolink" data-index="2">
+            <div class="section-number">2</div>
+            <h2>Classe <code>Robolink</code></h2>
+            <p>
+                Rappresenta la connessione alla stazione RoboDK in esecuzione. Da un'istanza di
+                <code>Robolink</code> recuperi gli <code>Item</code> della stazione, carichi file,
+                cambi modalità di esecuzione e leggi lo stato della simulazione.
+            </p>
+
+            <div class="api-toc">
+                <a href="#m-item"><code>Item()</code><small>recupera un oggetto</small></a>
+                <a href="#m-itemlist"><code>ItemList()</code><small>lista oggetti</small></a>
+                <a href="#m-addfile"><code>AddFile()</code><small>importa file</small></a>
+                <a href="#m-addframe"><code>AddFrame()</code><small>nuovo frame</small></a>
+                <a href="#m-addtarget"><code>AddTarget()</code><small>nuovo target</small></a>
+                <a href="#m-setrunmode"><code>setRunMode()</code><small>sim / reale</small></a>
+                <a href="#m-render"><code>Render()</code><small>aggiorna viewport</small></a>
+                <a href="#m-close"><code>CloseRoboDK()</code><small>chiudi RoboDK</small></a>
+            </div>
+
+            <div class="api-class">
+                <div class="api-class-header"><span class="api-kw">class</span>Robolink(robodk_ip=<span class="str">'localhost'</span>, port=<span class="num">None</span>, args=<span class="str">''</span>, robodk_path=<span class="num">None</span>)</div>
+                <div class="api-class-desc">
+                    Apre la connessione TCP con la stazione RoboDK. Se RoboDK non è in esecuzione,
+                    lo avvia. Gli argomenti più comuni: <code>robodk_ip</code> per connettersi a
+                    una stazione remota, <code>args='-NOSPLASH /NOUI'</code> per modalità headless.
+                </div>
+
+                <div class="api-method" id="m-item">
+                    <div class="api-sig">
+                        <span class="api-name">Item</span>(name: <span class="api-param">str</span> = <span class="api-default">''</span>, itemtype: <span class="api-param">int</span> = <span class="api-default">None</span>) <span class="api-ret">&rarr; Item</span>
+                    </div>
+                    <div class="api-desc">
+                        Restituisce l'<code>Item</code> con il nome indicato. Se <code>name=''</code>
+                        restituisce il primo elemento del tipo richiesto. Verifica sempre
+                        <code>.Valid()</code> sul risultato.
+                    </div>
+                    <ul class="api-params">
+                        <li><b>name</b> <i>str</i> — nome esatto come appare nell'albero della stazione</li>
+                        <li><b>itemtype</b> <i>int</i> — una delle costanti <code>ITEM_TYPE_*</code></li>
+                    </ul>
+                </div>
+
+                <div class="api-method" id="m-itemlist">
+                    <div class="api-sig">
+                        <span class="api-name">ItemList</span>(filter: <span class="api-param">int</span> = <span class="api-default">None</span>, list_names: <span class="api-param">bool</span> = <span class="api-default">False</span>) <span class="api-ret">&rarr; list[Item] | list[str]</span>
+                    </div>
+                    <div class="api-desc">
+                        Elenca tutti gli oggetti della stazione, eventualmente filtrati per tipo.
+                        Con <code>list_names=True</code> torna i nomi invece degli handle.
+                    </div>
+                </div>
+
+                <div class="api-method" id="m-addfile">
+                    <div class="api-sig">
+                        <span class="api-name">AddFile</span>(filename: <span class="api-param">str</span>, parent: <span class="api-param">Item</span> = <span class="api-default">0</span>) <span class="api-ret">&rarr; Item</span>
+                    </div>
+                    <div class="api-desc">
+                        Importa un file nella stazione: <code>.robot</code>, <code>.tool</code>,
+                        <code>.stl</code>, <code>.step</code>, <code>.rdk</code>. Ritorna l'handle
+                        all'oggetto creato.
+                    </div>
+                </div>
+
+                <div class="api-method" id="m-addframe">
+                    <div class="api-sig">
+                        <span class="api-name">AddFrame</span>(name: <span class="api-param">str</span>, parent: <span class="api-param">Item</span> = <span class="api-default">0</span>) <span class="api-ret">&rarr; Item</span>
+                    </div>
+                    <div class="api-desc">
+                        Crea un nuovo sistema di riferimento. Il parent può essere la stazione
+                        (<code>0</code>) o un altro frame.
+                    </div>
+                </div>
+
+                <div class="api-method" id="m-addtarget">
+                    <div class="api-sig">
+                        <span class="api-name">AddTarget</span>(name: <span class="api-param">str</span>, itemparent: <span class="api-param">Item</span> = <span class="api-default">0</span>, itemrobot: <span class="api-param">Item</span> = <span class="api-default">0</span>) <span class="api-ret">&rarr; Item</span>
+                    </div>
+                    <div class="api-desc">
+                        Crea un target nella stazione, agganciato al frame
+                        <code>itemparent</code> e collegato al robot indicato.
+                    </div>
+                </div>
+
+                <div class="api-method" id="m-setrunmode">
+                    <div class="api-sig">
+                        <span class="api-name">setRunMode</span>(run_mode: <span class="api-param">int</span> = <span class="api-default">RUNMODE_SIMULATE</span>) <span class="api-ret">&rarr; None</span>
+                    </div>
+                    <div class="api-desc">
+                        Cambia la modalità di esecuzione. Con <code>RUNMODE_RUN_ROBOT</code> i
+                        comandi vanno al robot reale via driver; con <code>RUNMODE_MAKE_ROBOTPROG</code>
+                        si genera codice nativo del controllore senza eseguire.
+                    </div>
+                </div>
+
+                <div class="api-method" id="m-render">
+                    <div class="api-sig">
+                        <span class="api-name">Render</span>(always_render: <span class="api-param">bool</span> = <span class="api-default">False</span>) <span class="api-ret">&rarr; None</span>
+                    </div>
+                    <div class="api-desc">
+                        Forza l'aggiornamento del viewport 3D. Utile dentro loop dove
+                        <code>Render</code> automatico è disattivato per velocità.
+                    </div>
+                </div>
+
+                <div class="api-method" id="m-close">
+                    <div class="api-sig">
+                        <span class="api-name">CloseRoboDK</span>() <span class="api-ret">&rarr; None</span>
+                    </div>
+                    <div class="api-desc">Termina il processo RoboDK collegato.</div>
+                </div>
+            </div>
+
+            <h3>Esempio: iterare i robot della stazione</h3>
+            <div class="code-block">
+                <div class="code-header"><div class="dots"><span></span><span></span><span></span></div>list_robots.py</div>
+                <pre><span class="kw">from</span> robodk.robolink <span class="kw">import</span> <span class="fn">*</span>
+
+RDK = <span class="fn">Robolink</span>()
+<span class="kw">for</span> r <span class="kw">in</span> RDK.<span class="fn">ItemList</span>(ITEM_TYPE_ROBOT):
+    <span class="fn">print</span>(r.<span class="fn">Name</span>(), <span class="str">'-&gt;'</span>, r.<span class="fn">Joints</span>().<span class="fn">tolist</span>())</pre>
+            </div>
+        </section>
+
+        <!-- ===================== PAGINA 3: ITEM ===================== -->
+        <section class="section page hidden" id="page-item" data-index="3">
+            <div class="section-number">3</div>
+            <h2>Classe <code>Item</code></h2>
+            <p>
+                Un <code>Item</code> è un handle a un oggetto della stazione (robot, frame, target,
+                tool, programma, mesh). I metodi disponibili variano in base al <code>Type()</code>
+                dell'oggetto: di seguito i più usati per i robot.
+            </p>
+
+            <div class="api-toc">
+                <a href="#i-valid"><code>Valid()</code><small>handle vivo?</small></a>
+                <a href="#i-name"><code>Name()</code><small>nome</small></a>
+                <a href="#i-type"><code>Type()</code><small>tipo oggetto</small></a>
+                <a href="#i-pose"><code>Pose()</code><small>TCP corrente</small></a>
+                <a href="#i-setpose"><code>setPose()</code><small>imposta pose</small></a>
+                <a href="#i-joints"><code>Joints()</code><small>angoli giunti</small></a>
+                <a href="#i-setjoints"><code>setJoints()</code><small>muovi a giunti</small></a>
+                <a href="#i-movej"><code>MoveJ()</code><small>movimento giunti</small></a>
+                <a href="#i-movel"><code>MoveL()</code><small>movimento lineare</small></a>
+                <a href="#i-setspeed"><code>setSpeed()</code><small>velocità</small></a>
+                <a href="#i-setframe"><code>setPoseFrame()</code><small>frame attivo</small></a>
+                <a href="#i-settool"><code>setPoseTool()</code><small>tool attivo</small></a>
+            </div>
+
+            <div class="api-class">
+                <div class="api-class-header"><span class="api-kw">class</span>Item</div>
+                <div class="api-class-desc">Handle a un oggetto della stazione RoboDK.</div>
+
+                <div class="api-method" id="i-valid">
+                    <div class="api-sig">
+                        <span class="api-name">Valid</span>() <span class="api-ret">&rarr; bool</span>
+                    </div>
+                    <div class="api-desc">Ritorna <code>True</code> se l'handle punta a un oggetto ancora esistente.</div>
+                </div>
+
+                <div class="api-method" id="i-name">
+                    <div class="api-sig">
+                        <span class="api-name">Name</span>() <span class="api-ret">&rarr; str</span>
+                        <span class="pill">getter</span>
+                    </div>
+                    <div class="api-desc">Nome dell'oggetto. Esiste anche <code>setName(name)</code> per rinominarlo.</div>
+                </div>
+
+                <div class="api-method" id="i-type">
+                    <div class="api-sig">
+                        <span class="api-name">Type</span>() <span class="api-ret">&rarr; int</span>
+                    </div>
+                    <div class="api-desc">Una delle costanti <code>ITEM_TYPE_*</code>.</div>
+                </div>
+
+                <div class="api-method" id="i-pose">
+                    <div class="api-sig">
+                        <span class="api-name">Pose</span>() <span class="api-ret">&rarr; Mat</span>
+                        <span class="pill">solo robot/target</span>
+                    </div>
+                    <div class="api-desc">
+                        Pose del TCP rispetto al frame di riferimento attivo, come matrice
+                        omogenea 4&times;4 (<code>Mat</code>).
+                    </div>
+                </div>
+
+                <div class="api-method" id="i-setpose">
+                    <div class="api-sig">
+                        <span class="api-name">setPose</span>(pose: <span class="api-param">Mat</span>) <span class="api-ret">&rarr; None</span>
+                    </div>
+                    <div class="api-desc">
+                        Per un <b>target</b> imposta la pose. Per un <b>frame/tool</b> ne ridefinisce
+                        la trasformazione rispetto al parent.
+                    </div>
+                </div>
+
+                <div class="api-method" id="i-joints">
+                    <div class="api-sig">
+                        <span class="api-name">Joints</span>() <span class="api-ret">&rarr; Mat</span>
+                    </div>
+                    <div class="api-desc">Angoli (gradi) dei giunti del robot come vettore <code>Mat</code> di forma N&times;1.</div>
+                </div>
+
+                <div class="api-method" id="i-setjoints">
+                    <div class="api-sig">
+                        <span class="api-name">setJoints</span>(joints: <span class="api-param">list | Mat</span>) <span class="api-ret">&rarr; None</span>
+                    </div>
+                    <div class="api-desc">Posiziona <i>istantaneamente</i> il robot nella configurazione indicata (no movimento simulato).</div>
+                </div>
+
+                <div class="api-method" id="i-movej">
+                    <div class="api-sig">
+                        <span class="api-name">MoveJ</span>(target: <span class="api-param">Item | Mat | list</span>, blocking: <span class="api-param">bool</span> = <span class="api-default">True</span>) <span class="api-ret">&rarr; None</span>
+                    </div>
+                    <div class="api-desc">
+                        Movimento giunti (interpolazione nello spazio dei giunti). Accetta un
+                        <code>Item</code> target, una matrice di pose oppure una lista di angoli.
+                    </div>
+                    <ul class="api-params">
+                        <li><b>target</b> — destinazione</li>
+                        <li><b>blocking</b> <i>bool</i> — se <code>True</code> attende il completamento</li>
+                    </ul>
+                </div>
+
+                <div class="api-method" id="i-movel">
+                    <div class="api-sig">
+                        <span class="api-name">MoveL</span>(target: <span class="api-param">Item | Mat | list</span>, blocking: <span class="api-param">bool</span> = <span class="api-default">True</span>) <span class="api-ret">&rarr; None</span>
+                    </div>
+                    <div class="api-desc">
+                        Movimento lineare nello spazio cartesiano. Solleva eccezione se la
+                        traiettoria attraversa una singolarità.
+                    </div>
+                </div>
+
+                <div class="api-method" id="i-setspeed">
+                    <div class="api-sig">
+                        <span class="api-name">setSpeed</span>(speed_linear: <span class="api-param">float</span> = <span class="api-default">-1</span>, speed_joints: <span class="api-param">float</span> = <span class="api-default">-1</span>, accel_linear: <span class="api-param">float</span> = <span class="api-default">-1</span>, accel_joints: <span class="api-param">float</span> = <span class="api-default">-1</span>) <span class="api-ret">&rarr; None</span>
+                    </div>
+                    <div class="api-desc">
+                        Imposta velocità e accelerazioni del robot. <code>-1</code> lascia il
+                        valore corrente. Unità: mm/s e deg/s.
+                    </div>
+                </div>
+
+                <div class="api-method" id="i-setframe">
+                    <div class="api-sig">
+                        <span class="api-name">setPoseFrame</span>(frame: <span class="api-param">Item | Mat</span>) <span class="api-ret">&rarr; None</span>
+                    </div>
+                    <div class="api-desc">Imposta il frame di riferimento attivo per i movimenti successivi del robot.</div>
+                </div>
+
+                <div class="api-method" id="i-settool">
+                    <div class="api-sig">
+                        <span class="api-name">setPoseTool</span>(tool: <span class="api-param">Item | Mat</span>) <span class="api-ret">&rarr; None</span>
+                    </div>
+                    <div class="api-desc">Imposta il tool (TCP) attivo per i movimenti successivi.</div>
+                </div>
+            </div>
+
+            <div class="robo-tip">
+                <span class="tip-label">ATTENZIONE</span>
+                <span class="tip-text">
+                    <code>MoveJ</code>/<code>MoveL</code> verso una pose cartesiana usano il frame
+                    e il tool <b>attivi al momento della chiamata</b>: imposta sempre
+                    <code>setPoseFrame</code> e <code>setPoseTool</code> prima del primo movimento.
+                </span>
+            </div>
+        </section>
+
+        <!-- ===================== PAGINA 4: ROBOMATH ===================== -->
+        <section class="section page hidden" id="page-robomath" data-index="4">
+            <div class="section-number">4</div>
+            <h2>Modulo <code>robomath</code></h2>
+            <p>
+                Matematica delle trasformazioni rigide. Il tipo centrale è <code>Mat</code>: una
+                matrice (in genere 4&times;4) che rappresenta una posa cartesiana, supporta
+                moltiplicazione, inversa, conversioni euleriane.
+            </p>
+
+            <div class="api-class">
+                <div class="api-class-header"><span class="api-kw">class</span>Mat(rows=<span class="num">4</span>, cols=<span class="num">4</span>)</div>
+                <div class="api-class-desc">Matrice numerica con interfaccia tipo NumPy semplificata.</div>
+
+                <div class="api-method">
+                    <div class="api-sig"><span class="api-name">inv</span>() <span class="api-ret">&rarr; Mat</span></div>
+                    <div class="api-desc">Inversa della matrice (per pose 4&times;4 usa la formula chiusa).</div>
+                </div>
+
+                <div class="api-method">
+                    <div class="api-sig"><span class="api-name">Pos</span>() <span class="api-ret">&rarr; list[float]</span></div>
+                    <div class="api-desc">Vettore traslazione <code>[x, y, z]</code> in mm estratto dalla colonna 4.</div>
+                </div>
+
+                <div class="api-method">
+                    <div class="api-sig"><span class="api-name">setPos</span>(xyz: <span class="api-param">list</span>) <span class="api-ret">&rarr; Mat</span></div>
+                    <div class="api-desc">Modifica la sola componente di traslazione.</div>
+                </div>
+
+                <div class="api-method">
+                    <div class="api-sig"><span class="api-name">tolist</span>() <span class="api-ret">&rarr; list</span></div>
+                    <div class="api-desc">Converte in lista Python (o lista di liste se 2D).</div>
+                </div>
+            </div>
+
+            <h3>Funzioni di costruzione</h3>
+            <table class="api-table">
+                <thead><tr><th>Funzione</th><th>Significato</th></tr></thead>
+                <tbody>
+                    <tr><td><code>transl(x, y, z)</code></td><td>Matrice di pura traslazione (mm).</td></tr>
+                    <tr><td><code>rotx(a)</code> / <code>roty(a)</code> / <code>rotz(a)</code></td><td>Rotazione attorno all'asse, angolo in <b>radianti</b>.</td></tr>
+                    <tr><td><code>eye(n)</code></td><td>Matrice identità n&times;n (default 4).</td></tr>
+                    <tr><td><code>pose_2_xyzrpw(pose)</code></td><td>Da <code>Mat</code> a <code>[x, y, z, r, p, w]</code> (roll-pitch-yaw, gradi).</td></tr>
+                    <tr><td><code>xyzrpw_2_pose([x,y,z,r,p,w])</code></td><td>Operazione inversa.</td></tr>
+                    <tr><td><code>pose_2_KUKA(pose)</code></td><td>Pose in convenzione KUKA <code>X Y Z A B C</code>.</td></tr>
+                    <tr><td><code>quaternion_2_pose(q)</code></td><td>Da quaternione a <code>Mat</code>.</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Esempio: costruire una pose composta</h3>
+            <div class="code-block">
+                <div class="code-header"><div class="dots"><span></span><span></span><span></span></div>compose_pose.py</div>
+                <pre><span class="kw">from</span> robodk.robomath <span class="kw">import</span> <span class="fn">*</span>
+<span class="kw">from</span> math <span class="kw">import</span> pi
+
+<span class="cm"># Pose = traslazione (300, 0, 200) poi rotazione 90° attorno a Z</span>
+pose = <span class="fn">transl</span>(<span class="num">300</span>, <span class="num">0</span>, <span class="num">200</span>) <span class="fn">*</span> <span class="fn">rotz</span>(pi/<span class="num">2</span>)
+
+<span class="fn">print</span>(<span class="fn">pose_2_xyzrpw</span>(pose))   <span class="cm"># [300.0, 0.0, 200.0, 0.0, 0.0, 90.0]</span>
+<span class="fn">print</span>(pose.<span class="fn">inv</span>().<span class="fn">Pos</span>())     <span class="cm"># traslazione della pose inversa</span></pre>
+            </div>
+
+            <div class="robo-tip">
+                <span class="tip-label">UNITÀ</span>
+                <span class="tip-text">
+                    In RoboDK le distanze sono in <b>millimetri</b>, gli angoli per le funzioni
+                    di <code>robomath</code> in <b>radianti</b>, mentre <code>pose_2_xyzrpw</code>
+                    e le funzioni dei robot usano i <b>gradi</b>. Non mescolare.
+                </span>
+            </div>
+        </section>
+
+        <!-- ===================== PAGINA 5: ESEMPI ===================== -->
+        <section class="section page hidden" id="page-esempi" data-index="5">
+            <div class="section-number">5</div>
+            <h2>Esempi pratici</h2>
+            <p>
+                Tre script che combinano <code>Robolink</code>, <code>Item</code> e
+                <code>robomath</code>. Si presuppone una stazione con almeno un robot e un frame
+                <code>Base</code>.
+            </p>
+
+            <h3>1. Pick &amp; place minimo</h3>
+            <div class="code-block">
+                <div class="code-header"><div class="dots"><span></span><span></span><span></span></div>pick_place.py</div>
+                <pre><span class="kw">from</span> robodk.robolink <span class="kw">import</span> <span class="fn">*</span>
+<span class="kw">from</span> robodk.robomath <span class="kw">import</span> <span class="fn">*</span>
+
+RDK   = <span class="fn">Robolink</span>()
+robot = RDK.<span class="fn">Item</span>(<span class="str">''</span>, ITEM_TYPE_ROBOT)
+frame = RDK.<span class="fn">Item</span>(<span class="str">'Base'</span>, ITEM_TYPE_FRAME)
+tool  = robot.<span class="fn">getLink</span>(ITEM_TYPE_TOOL)
+
+robot.<span class="fn">setPoseFrame</span>(frame)
+robot.<span class="fn">setPoseTool</span>(tool)
+robot.<span class="fn">setSpeed</span>(<span class="num">200</span>)                <span class="cm"># 200 mm/s</span>
+
+pick  = <span class="fn">transl</span>(<span class="num">500</span>,  <span class="num">200</span>, <span class="num">100</span>) <span class="fn">*</span> <span class="fn">roty</span>(<span class="num">3.14159</span>)
+place = <span class="fn">transl</span>(<span class="num">500</span>, <span class="fn">-</span><span class="num">200</span>, <span class="num">100</span>) <span class="fn">*</span> <span class="fn">roty</span>(<span class="num">3.14159</span>)
+above = <span class="fn">transl</span>(<span class="num">0</span>, <span class="num">0</span>, <span class="num">80</span>)            <span class="cm"># offset approach</span>
+
+robot.<span class="fn">MoveJ</span>(above <span class="fn">*</span> pick)
+robot.<span class="fn">MoveL</span>(pick)
+robot.<span class="fn">MoveL</span>(above <span class="fn">*</span> pick)
+robot.<span class="fn">MoveJ</span>(above <span class="fn">*</span> place)
+robot.<span class="fn">MoveL</span>(place)
+robot.<span class="fn">MoveL</span>(above <span class="fn">*</span> place)</pre>
+            </div>
+
+            <h3>2. Traiettoria su griglia</h3>
+            <div class="code-block">
+                <div class="code-header"><div class="dots"><span></span><span></span><span></span></div>grid_path.py</div>
+                <pre><span class="kw">from</span> robodk.robolink <span class="kw">import</span> <span class="fn">*</span>
+<span class="kw">from</span> robodk.robomath <span class="kw">import</span> <span class="fn">*</span>
+
+RDK = <span class="fn">Robolink</span>()
+robot = RDK.<span class="fn">Item</span>(<span class="str">''</span>, ITEM_TYPE_ROBOT)
+origin = <span class="fn">transl</span>(<span class="num">400</span>, <span class="fn">-</span><span class="num">100</span>, <span class="num">50</span>) <span class="fn">*</span> <span class="fn">roty</span>(<span class="num">3.14159</span>)
+
+<span class="kw">for</span> r <span class="kw">in</span> <span class="fn">range</span>(<span class="num">4</span>):
+    <span class="kw">for</span> c <span class="kw">in</span> <span class="fn">range</span>(<span class="num">5</span>):
+        offset = <span class="fn">transl</span>(c <span class="fn">*</span> <span class="num">30</span>, r <span class="fn">*</span> <span class="num">30</span>, <span class="num">0</span>)
+        robot.<span class="fn">MoveL</span>(origin <span class="fn">*</span> offset)</pre>
+            </div>
+
+            <h3>3. Lettura pose corrente e log</h3>
+            <div class="code-block">
+                <div class="code-header"><div class="dots"><span></span><span></span><span></span></div>log_pose.py</div>
+                <pre><span class="kw">from</span> robodk.robolink <span class="kw">import</span> <span class="fn">*</span>
+<span class="kw">from</span> robodk.robomath <span class="kw">import</span> pose_2_xyzrpw
+
+RDK = <span class="fn">Robolink</span>()
+robot = RDK.<span class="fn">Item</span>(<span class="str">''</span>, ITEM_TYPE_ROBOT)
+
+x, y, z, r, p, w = <span class="fn">pose_2_xyzrpw</span>(robot.<span class="fn">Pose</span>())
+<span class="fn">print</span>(<span class="fn">f</span><span class="str">'TCP -&gt; X={x:.1f}  Y={y:.1f}  Z={z:.1f}  '</span>
+      <span class="fn">f</span><span class="str">'R={r:.2f}  P={p:.2f}  W={w:.2f}'</span>)
+<span class="fn">print</span>(<span class="str">'Joints:'</span>, robot.<span class="fn">Joints</span>().<span class="fn">tolist</span>())</pre>
+            </div>
+
+            <h3>Mini quiz</h3>
+            <div class="quiz-container">
+                <div class="quiz-question" data-correct="b">
+                    <p class="q-text">1. Quale classe rappresenta la connessione alla stazione RoboDK?</p>
+                    <label class="quiz-option"><input type="radio" name="q1" value="a"> <code>Item</code></label>
+                    <label class="quiz-option"><input type="radio" name="q1" value="b"> <code>Robolink</code></label>
+                    <label class="quiz-option"><input type="radio" name="q1" value="c"> <code>Mat</code></label>
+                </div>
+                <div class="quiz-question" data-correct="c">
+                    <p class="q-text">2. Cosa restituisce <code>robot.Pose()</code>?</p>
+                    <label class="quiz-option"><input type="radio" name="q2" value="a"> Una lista di angoli giunti</label>
+                    <label class="quiz-option"><input type="radio" name="q2" value="b"> Una stringa con la posa formattata</label>
+                    <label class="quiz-option"><input type="radio" name="q2" value="c"> Una matrice <code>Mat</code> 4&times;4</label>
+                </div>
+                <div class="quiz-question" data-correct="a">
+                    <p class="q-text">3. <code>MoveL</code> interpola...</p>
+                    <label class="quiz-option"><input type="radio" name="q3" value="a"> linearmente nello spazio cartesiano</label>
+                    <label class="quiz-option"><input type="radio" name="q3" value="b"> nello spazio dei giunti</label>
+                    <label class="quiz-option"><input type="radio" name="q3" value="c"> in modo casuale</label>
+                </div>
+                <div class="quiz-question" data-correct="b">
+                    <p class="q-text">4. Le funzioni <code>rotx/roty/rotz</code> di <code>robomath</code> usano:</p>
+                    <label class="quiz-option"><input type="radio" name="q4" value="a"> gradi</label>
+                    <label class="quiz-option"><input type="radio" name="q4" value="b"> radianti</label>
+                    <label class="quiz-option"><input type="radio" name="q4" value="c"> giri</label>
+                </div>
+                <div class="quiz-question" data-correct="c">
+                    <p class="q-text">5. Prima di usare un <code>Item</code> ottenuto da <code>RDK.Item()</code> conviene chiamare:</p>
+                    <label class="quiz-option"><input type="radio" name="q5" value="a"> <code>Render()</code></label>
+                    <label class="quiz-option"><input type="radio" name="q5" value="b"> <code>setRunMode()</code></label>
+                    <label class="quiz-option"><input type="radio" name="q5" value="c"> <code>Valid()</code></label>
+                </div>
+            </div>
+
+            <button id="btn-submit-quiz" class="btn-primary">Correggi quiz</button>
+            <div class="quiz-score" id="quiz-score">
+                <div class="score-value" id="score-val">0 / 5</div>
+                <div class="score-label" id="score-label"></div>
+            </div>
+        </section>
+
+        <div class="pagination">
+            <button class="page-btn" id="btn-prev">&larr; Precedente</button>
+            <div class="page-indicator">
+                <span class="page-dots" id="page-dots"></span>
+                <input type="number" id="page-input" min="1" value="1">
+            </div>
+            <button class="page-btn" id="btn-next">Successiva &rarr;</button>
+        </div>
+    </div>
+
+    <script src="/assets/js/robodk.js"></script>
+</body>
+</html>

@@ -147,4 +147,15 @@ $tutorials = [
         'pages'    => 'ripasso visuale',
         'file'     => 'tutorials/gpoi-principi.html',
     ],
+    [
+        'id'       => 13,
+        'title'    => 'RoboDK Python API — Reference',
+        'category' => 'robotics',
+        'level'    => 'medium',
+        'class'    => '4IB',
+        'desc'     => 'Reference delle classi principali della Python API di RoboDK: Robolink, Item e robomath. Metodi, parametri, esempi.',
+        'tags'     => ['RoboDK', 'Robolink', 'Item', 'robomath'],
+        'pages'    => '5 pagine',
+        'file'     => 'tutorials/robodk.html',
+    ],
 ];
