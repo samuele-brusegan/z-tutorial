@@ -1,0 +1,5 @@
+tools/.venv/
+tools/.zt-state.json
+tools/zt/__pycache__/
+__pycache__/
+*.pyc

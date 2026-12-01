@@ -1,0 +1,11 @@
+{
+  "notes_dirs": [
+    "/home/samuele/obsidian-repo/School/AS 2026-27/Appunti",
+    "notes"
+  ],
+  "site_url": "http://z-tutorial",
+  "ai_provider": "",
+  "ai_cmd": "",
+  "ai_timeout": 300,
+  "gestionale_port": 8787
+}
