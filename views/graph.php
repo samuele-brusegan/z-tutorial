@@ -94,7 +94,7 @@ $nodes = array_map(function ($t) use ($catNames) {
             font-family: 'JetBrains Mono', monospace; font-size: 0.65rem;
             color: var(--text-muted); text-align: right; line-height: 1.7;
         }
-        #graph { position: fixed; inset: 0; cursor: grab; }
+        #graph { position: fixed; inset: 0; cursor: grab; touch-action: none; }
         #graph.dragging { cursor: grabbing; }
         #graph.hovering { cursor: pointer; }
         #tooltip {
@@ -403,6 +403,76 @@ $nodes = array_map(function ($t) use ($catNames) {
         cam.y = (e.clientY - H / 2) / zoom - w.y;
         cam.zoom = zoom;
     }, { passive: false });
+
+    // ---------- touch (mobile): drag nodi, pan, pinch-zoom ----------
+    let pinch = null;
+
+    canvas.addEventListener('touchstart', e => {
+        e.preventDefault();
+        if (e.touches.length === 2) {
+            const [t1, t2] = e.touches;
+            pinch = {
+                d: Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY) || 1,
+                zoom: cam.zoom,
+                cx: (t1.clientX + t2.clientX) / 2,
+                cy: (t1.clientY + t2.clientY) / 2,
+                camX: cam.x, camY: cam.y,
+            };
+            if (drag && drag.node) drag.node.pinned = false;
+            drag = null;
+            return;
+        }
+        const t = e.touches[0];
+        const n = pickNode(t.clientX, t.clientY);
+        if (n) {
+            drag = { type: 'node', node: n, sx: t.clientX, sy: t.clientY, moved: false };
+            n.pinned = true;
+        } else {
+            drag = { type: 'pan', sx: t.clientX, sy: t.clientY, camX: cam.x, camY: cam.y, moved: false };
+        }
+    }, { passive: false });
+
+    canvas.addEventListener('touchmove', e => {
+        e.preventDefault();
+        if (pinch && e.touches.length === 2) {
+            const [t1, t2] = e.touches;
+            const d = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY) || 1;
+            const cx = (t1.clientX + t2.clientX) / 2, cy = (t1.clientY + t2.clientY) / 2;
+            const zoom = Math.min(3, Math.max(0.3, pinch.zoom * d / pinch.d));
+            // mantieni il punto del mondo sotto il centro iniziale del pinch
+            const wx = (pinch.cx - W / 2) / pinch.zoom - pinch.camX;
+            const wy = (pinch.cy - H / 2) / pinch.zoom - pinch.camY;
+            cam.x = (cx - W / 2) / zoom - wx;
+            cam.y = (cy - H / 2) / zoom - wy;
+            cam.zoom = zoom;
+            return;
+        }
+        if (!drag) return;
+        const t = e.touches[0];
+        if (Math.hypot(t.clientX - drag.sx, t.clientY - drag.sy) > 8) drag.moved = true;
+        if (!drag.moved) return;
+        if (drag.type === 'node' && drag.node) {
+            const w = screenToWorld(t.clientX, t.clientY);
+            drag.node.x = w.x; drag.node.y = w.y;
+            drag.node.vx = drag.node.vy = 0;
+        } else if (drag.type === 'pan') {
+            cam.x = drag.camX + (t.clientX - drag.sx) / cam.zoom;
+            cam.y = drag.camY + (t.clientY - drag.sy) / cam.zoom;
+        }
+    }, { passive: false });
+
+    canvas.addEventListener('touchend', e => {
+        if (e.touches.length < 2) pinch = null;
+        if (e.touches.length > 0) return;
+        if (drag && drag.type === 'node' && drag.node) {
+            drag.node.pinned = false;
+            // tap senza trascinamento -> apri il tutorial
+            if (!drag.moved && drag.node.ready) {
+                window.location.href = '/id/' + drag.node.id;
+            }
+        }
+        drag = null;
+    });
 
     // ---------- filtro classe ----------
     document.querySelectorAll('.filter-btn[data-cls]').forEach(btn => {
