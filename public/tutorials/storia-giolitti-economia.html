@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Era Giolittiana — Storia, 5ª Superiore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark:#0d1117; --bg-card:#161b22; --border:#30363d;
+            --text:#e6edf3; --text-muted:#8b949e;
+            --js-yellow:#f7df1e; --c-blue:#58a6ff; --c-green:#3fb950;
+            --c-purple:#bc8cff; --c-orange:#ffa657; --c-red:#f85149; --c-pink:#ff7b72;
+        }
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:'DM Sans',sans-serif;background:var(--bg-dark);color:var(--text);line-height:1.7;min-height:100vh}
+        .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:#0d1117dd;backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:.75rem 0}
+        .nav-inner{max-width:1100px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;gap:1.5rem}
+        .nav-logo{font-family:'Space Mono',monospace;font-weight:700;font-size:1.1rem;color:var(--js-yellow);text-decoration:none;white-space:nowrap}
+        .nav-back{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--text-muted);text-decoration:none;margin-left:-.5rem;opacity:.7}
+        .nav-back:hover{color:var(--js-yellow)}
+        .container{max-width:1100px;margin:0 auto;padding:0 1.5rem 4rem}
+        .hero{padding:7rem 0 2.5rem;text-align:center}
+        .hero-badge{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--bg-dark);background:var(--js-yellow);padding:.2rem .7rem;border-radius:999px;font-weight:700;letter-spacing:.05em;display:inline-block;margin-bottom:1rem}
+        .hero h1{font-family:'Space Mono',monospace;font-size:clamp(1.7rem,4vw,2.6rem);font-weight:700;line-height:1.2}
+        .hero h1 .hl{color:var(--js-yellow)}
+        .hero-sub{margin-top:.8rem;font-size:1.05rem;color:var(--text-muted);max-width:620px;margin-left:auto;margin-right:auto}
+        .section{margin-top:3rem}
+        .section h2{font-family:'Space Mono',monospace;font-size:1.15rem;margin-bottom:1.2rem;display:flex;align-items:center;gap:.6rem}
+        .section h2::before{content:'';width:10px;height:10px;background:var(--js-yellow);border-radius:2px}
+        .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+        @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+        .card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.25rem}
+        .card h3{font-family:'Space Mono',monospace;font-size:.95rem;margin-bottom:.6rem}
+        .card ul{padding-left:1.2rem;font-size:.9rem}
+        .card li{margin-bottom:.35rem}
+        .card p{font-size:.9rem;color:var(--text-muted)}
+        .c-blue{border-left:4px solid var(--c-blue)} .c-green{border-left:4px solid var(--c-green)}
+        .c-orange{border-left:4px solid var(--c-orange)} .c-red{border-left:4px solid var(--c-red)}
+        .c-purple{border-left:4px solid var(--c-purple)} .c-pink{border-left:4px solid var(--c-pink)}
+        .h-blue{color:var(--c-blue)} .h-green{color:var(--c-green)} .h-orange{color:var(--c-orange)}
+        .h-red{color:var(--c-red)} .h-purple{color:var(--c-purple)} .h-pink{color:var(--c-pink)} .h-yellow{color:var(--js-yellow)}
+        /* timeline */
+        .tl{position:relative;padding-left:2.2rem}
+        .tl::before{content:'';position:absolute;left:.6rem;top:.3rem;bottom:.3rem;width:3px;background:linear-gradient(var(--c-blue),var(--js-yellow),var(--c-red));border-radius:2px}
+        .ev{position:relative;padding-bottom:1.1rem}
+        .ev::before{content:'';position:absolute;left:-1.75rem;top:.55rem;width:12px;height:12px;border-radius:50%;background:var(--c-green);border:3px solid var(--bg-dark)}
+        .ev.blue::before{background:var(--c-blue)} .ev.gold::before{background:var(--js-yellow)}
+        .ev.red::before{background:var(--c-red)} .ev.pink::before{background:var(--c-pink)}
+        .ev b{display:block;font-size:.95rem}
+        .ev span{font-size:.85rem;color:var(--text-muted)}
+        /* mind map */
+        .mind{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;text-align:center}
+        .core{background:var(--js-yellow);color:#000;font-weight:700;padding:.55rem 1.2rem;border-radius:999px;font-family:'Space Mono',monospace}
+        .node{background:var(--bg-card);border:1px solid var(--border);padding:.45rem .85rem;border-radius:999px;font-size:.82rem}
+        .node.ok{border-color:var(--c-green);color:var(--c-green)}
+        .node.mid{border-color:var(--js-yellow);color:var(--js-yellow)}
+        .node.bad{border-color:var(--c-red);color:var(--c-red)}
+        .arrow{color:var(--text-muted);font-size:.8rem}
+        /* bars */
+        .bars{display:flex;align-items:flex-end;gap:10px;height:120px;padding-top:8px}
+        .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+        .bar .v{font-size:.72rem;color:var(--text-muted);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+        .bar .col{width:100%;border-radius:6px 6px 0 0}
+        .b1{background:var(--c-blue)} .b2{background:var(--js-yellow)} .b3{background:var(--c-green)} .b4{background:var(--c-purple)}
+        .bar .l{font-size:.68rem;color:var(--text-muted);margin-top:6px;text-align:center}
+        .vs{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+        @media(max-width:640px){.vs{grid-template-columns:1fr}}
+        .q{background:var(--bg-card);border:1px dashed var(--js-yellow);border-radius:14px;padding:1.1rem 1.25rem;font-size:.9rem}
+        .q li{margin-bottom:.5rem}
+        .badge{display:inline-block;background:var(--js-yellow);color:#000;font-size:.65rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-left:6px;font-family:'JetBrains Mono',monospace}
+        .mnemonic{text-align:center;font-size:1.05rem}
+        .mnemonic b{color:var(--js-yellow)}
+        .ev{min-height:84px;padding-left:88px;padding-bottom:1.2rem}
+        .ev::after,.visual-card::before{content:'';display:block;background-image:url('/assets/img/giolitti/storia-griglia.png');background-size:400% 300%;background-repeat:no-repeat;border-radius:8px;aspect-ratio:1 / 1}
+        .ev::after{position:absolute;left:0;top:0;width:72px;height:auto}
+        .visual-card::before{width:min(100%, 150px);height:auto;margin-bottom:1rem}
+        .ev:nth-child(1)::after{background-position:0% 0%}.ev:nth-child(2)::after{background-position:33.333% 0%}.ev:nth-child(3)::after{background-position:66.667% 0%}.ev:nth-child(4)::after{background-position:100% 0%}.ev:nth-child(5)::after{background-position:0% 50%}.ev:nth-child(6)::after{background-position:33.333% 50%}.ev:nth-child(7)::after{background-position:66.667% 50%}.ev:nth-child(8)::after{background-position:100% 50%}
+        .visual-card.mediazione::before{background-position:0% 100%}.visual-card.contraddizioni::before{background-position:33.333% 100%}.visual-card.nord::before{background-position:66.667% 100%}.visual-card.sud::before{background-position:100% 100%}
+        .section p b,.section li b,.ev span b{color:var(--js-yellow)}
+        @media(max-width:480px){.ev{padding-left:78px;min-height:74px}.ev::after{width:60px;height:auto}.visual-card::before{width:min(100%, 120px)}}
+        .detail-visuals{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0}
+        .detail-visuals figure{margin:0;flex:1 1 145px;max-width:210px;color:var(--text-muted);font-size:.78rem;line-height:1.4}
+        .detail-image{width:100%;aspect-ratio:1;background-image:url('/assets/img/giolitti/approfondimenti.png');background-size:400% 200%;background-repeat:no-repeat;border-radius:10px;border:1px solid var(--border)}
+        .detail-visuals figcaption{padding:.35rem 0}
+        .section[id]{scroll-margin-top:5rem}
+        .study-nav{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.2rem}
+        .study-nav a{color:var(--text);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:.4rem .8rem;font-size:.85rem}
+        .study-nav a:hover,.study-nav a:focus-visible{border-color:var(--js-yellow);color:var(--js-yellow)}
+        .card p+p{margin-top:.8rem}.q details{padding:.75rem 0;border-top:1px solid var(--border)}
+        .q summary{cursor:pointer;font-weight:700;color:var(--text)}.q details p{margin-top:.6rem}
+        .comparison{width:100%;border-collapse:collapse;font-size:.9rem}.comparison th,.comparison td{text-align:left;vertical-align:top;padding:.7rem;border-bottom:1px solid var(--border)}
+        .comparison th{color:var(--js-yellow)}.table-wrap{overflow-x:auto}
+        .chapter-nav{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.5rem 0}.chapter-nav a{color:var(--text);border:1px solid var(--border);border-radius:8px;padding:.55rem .8rem;text-decoration:none}.chapter-nav a[aria-current=page]{border-color:var(--js-yellow);color:var(--js-yellow)}.audio-panel audio{width:100%;margin-top:.8rem}.audio-panel details{margin-top:.7rem}.page-links{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem}.page-links a{color:var(--js-yellow)}
+        footer{margin-top:4rem;text-align:center;color:var(--text-muted);font-size:.8rem}
+    </style>
+<link rel="stylesheet" href="/assets/giolitti-sync.css">
+<link rel="stylesheet" href="/assets/giolitti-studio.css?v=2">
+<script defer src="/assets/giolitti-sync.js"></script>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner"><a href="/" class="nav-logo">&lt;/&gt; Tutorial</a><a href="/" class="nav-back">← Tutti</a></div></nav>
+<main class="container"><header class="hero"><div class="hero-badge">ITIS ZUCCANTE — 5IB · STORIA · 3/5</div><h1>Lavoro, industria e Mezzogiorno</h1><p class="hero-sub">Riforme sociali, crescita e divari.</p></header>
+<nav class="chapter-nav" aria-label="Capitoli"><a href="storia-giolitti.html">1. La mappa dell’età giolittiana</a><a href="storia-giolitti-contesto.html">2. Il contesto e la svolta liberale</a><a aria-current="page" href="storia-giolitti-economia.html">3. Lavoro, industria e Mezzogiorno</a><a href="storia-giolitti-politica.html">4. Potere, alleanze e guerra di Libia</a><a href="storia-giolitti-ripasso.html">5. Ripasso e verifica</a></nav>
+<section class="section study-guide"><h2>Prima di iniziare</h2><div class="card"><p>Alla fine del capitolo prova a rispondere:</p><ol><li>Che cosa significa neutralità nei conflitti?</li><li>Come cresce l'industria e chi ne beneficia?</li><li>Perché molti italiani emigrano?</li></ol><nav class="study-nav" aria-label="In questa pagina"><a href="#sociale">Lavoro e riforme</a><a href="#economia">Industria e divario</a><a href="#nessi">Cause e conseguenze</a><a href="#sintesi">Da ricordare</a></nav></div></section>
+<section class="card audio-panel" aria-label="Audio spiegazione"><h2>Ascolta la spiegazione</h2><p>Una spiegazione approfondita del capitolo, letta da una voce sintetica.</p><audio controls preload="none" src="/assets/audio/giolitti/sincronizzato-03.mp3">Il tuo browser non supporta l'audio.</audio><details><summary>Leggi la trascrizione</summary><p>Uno sciopero mette in difficoltà una fabbrica. Che cosa deve fare lo Stato? Nell'Italia di fine Ottocento la risposta era stata spesso l'intervento contro i lavoratori. Giolitti propone, almeno in linea di principio, un'altra strada: nei conflitti economici lo Stato non deve schierarsi automaticamente con gli imprenditori, purché sia rispettato l'ordine pubblico. Operai e padroni possono negoziare, e il conflitto non è necessariamente una minaccia da reprimere.</p><p>Nel 1904 si svolge il primo sciopero generale nazionale. Giolitti evita una repressione militare generalizzata, poi ottiene lo scioglimento delle Camere e va alle elezioni, che rafforzano le forze moderate. Ma non bisogna trasformare la neutralità in una formula valida sempre e ovunque. Nelle campagne e nel Mezzogiorno anche in questi anni le forze dell'ordine reprimono duramente delle proteste. È una differenza essenziale tra il principio dichiarato e i comportamenti concreti.</p><p>Nel movimento socialista convivono posizioni diverse. Filippo Turati sostiene una linea riformista, favorevole a cambiamenti graduali; le correnti rivoluzionarie contestano la collaborazione con i governi borghesi. Nel 1903 Turati rifiuta l'invito di Giolitti a entrare nel governo, anche per il rischio di dividere il partito. Nel 1906 nasce la Confederazione generale del lavoro, la CGL.</p><p>Arrivano anche riforme. Si regolamenta il lavoro di donne e bambini, si sviluppano forme di assicurazione e previdenza e si interviene sulla scuola. La legge Orlando del 1904 estende l'obbligo scolastico fino a dodici anni; nel 1911 la legge Daneo Credaro affida allo Stato la gestione di molte scuole elementari comunali. Sono passi importanti, pur lontani dalle tutele universali di oggi.</p><p>Nel frattempo l'economia cresce. Nel triangolo industriale formato da Torino, Milano e Genova si sviluppano meccanica, siderurgia, elettricità e automobili. Le banche miste finanziano le imprese; commesse statali e dazi protezionistici sostengono alcuni settori. Ma i dazi possono anche aumentare i prezzi per i consumatori.</p><p>Il Mezzogiorno, pur con realtà differenti tra loro, beneficia meno dell'industrializzazione. Grandi proprietà, bassi salari e infrastrutture insufficienti contribuiscono al divario. Leggi speciali e opere come l'acquedotto pugliese intervengono su alcuni problemi, senza cambiare alla radice la proprietà agraria. L'emigrazione offre nuove possibilità e le rimesse aiutano le famiglie rimaste, ma partire significa anche separarsi e lasciare comunità intere. La crescita economica e l'emigrazione di massa, dunque, possono convivere nello stesso paese.</p><p>Prendiamo il caso di un lavoratore che chiede un aumento. Se il governo manda sempre la forza pubblica a sostegno dell'imprenditore, la trattativa parte da una posizione molto squilibrata. La linea giolittiana, almeno per i conflitti economici, riconosce che il lavoratore possa organizzarsi e fare pressione. Non significa che lo Stato rinunci a intervenire: Giolitti pone il limite dell'ordine pubblico, e proprio il modo in cui questo limite viene interpretato è decisivo.</p><p>Nel 1904 il primo sciopero generale nazionale dimostra quanto sia cresciuta la capacità di mobilitazione. Il governo non ricorre a una repressione militare generalizzata. Dopo la protesta, Giolitti chiede lo scioglimento delle Camere e le elezioni rafforzano la maggioranza moderata. Questo passaggio mostra insieme la sua prudenza e la sua abilità politica: evitare un'escalation può anche consolidare il governo.</p><p>Ma basta cambiare luogo per vedere una realtà diversa. Nelle campagne le proteste dei braccianti possono incontrare la forza delle autorità locali, dei proprietari e delle forze dell'ordine. Nel Mezzogiorno si verificano episodi di dura repressione. L'espressione doppio volto, usata dai critici, aiuta a ricordare questa differenza, purché non faccia pensare che Nord e Sud siano realtà uniformi e senza eccezioni.</p><p>Le riforme sociali vanno lette nello stesso modo: sono passi avanti, non la nascita improvvisa dello Stato sociale contemporaneo. Le norme sul lavoro femminile e minorile pongono limiti a pratiche diffuse; il riposo settimanale e gli interventi sulla previdenza rispondono a richieste dei lavoratori. La scuola diventa una questione nazionale. La legge Orlando estende l'obbligo fino ai dodici anni; la Daneo Credaro interviene sulla gestione di molte scuole elementari, spostandola dai comuni allo Stato. Rendere obbligatoria la frequenza e renderla effettiva non sono però la stessa cosa, soprattutto dove povertà e lavoro familiare rendono difficile studiare.</p><p>Passiamo all'industria. Torino è associata alla produzione automobilistica, Milano alla finanza e a varie attività industriali, Genova al porto e alla siderurgia. La formula del triangolo industriale è una mappa utile, non un elenco completo di tutta l'economia italiana. L'elettricità, anche idroelettrica, e i trasporti ferroviari sostengono lo sviluppo; le banche raccolgono risparmio e finanziano le imprese.</p><p>Il protezionismo funziona attraverso dazi che rendono più costosi alcuni prodotti importati. Può aiutare i produttori nazionali a resistere alla concorrenza, ma può anche far pagare di più un bene a consumatori e imprese che lo utilizzano. Le commesse pubbliche, invece, creano una domanda per alcune industrie. Domandati sempre chi riceve il beneficio e chi sostiene il costo.</p><p>La questione meridionale comprende molti problemi collegati: concentrazione della proprietà, povertà rurale, infrastrutture insufficienti, rapporti di dipendenza politica e sociale. Il governo approva provvedimenti speciali e sostiene opere pubbliche; tra gli esempi ricordiamo interventi industriali nell'area di Napoli e l'acquedotto pugliese. Questi interventi non eliminano però le cause strutturali del divario.</p><p>L'emigrazione è una risposta delle famiglie a condizioni economiche difficili e alla ricerca di opportunità, spesso nelle Americhe. Non interessa solo il Sud: partono persone da diverse regioni italiane. I soldi inviati a casa, le rimesse, possono sostenere consumi e risparmi; allo stesso tempo la distanza comporta separazioni, rischi e cambiamenti nelle comunità. Raccontare l'emigrazione significa tenere insieme la possibilità di un miglioramento e il costo umano della partenza.</p></details></section>
+
+<section class="section" id="sociale">
+        <h2>2 · Stato, sindacati e socialisti</h2><div class="detail-visuals"><figure><div class="detail-image" role="img" aria-label="Illustrazione: La scuola elementare nel primo Novecento" style="background-position:33.333% 0%"></div><figcaption>La scuola elementare nel primo Novecento</figcaption></figure></div>
+        <div class="grid2"><div class="card c-green"><h3>La neutralità</h3><p>In linea di principio lo Stato non deve schierarsi automaticamente con gli imprenditori negli scioperi economici. Le parti possono negoziare, purché sia rispettato l'ordine pubblico. Nel 1904, davanti al <b>primo sciopero generale nazionale</b>, Giolitti evita l'intervento militare generalizzato e indice elezioni che rafforzano i moderati.</p></div><div class="card c-red"><h3>I limiti</h3><p>La neutralità non è uniforme: nelle campagne e nel Mezzogiorno le forze dell'ordine reprimono anche duramente le proteste. Nel PSI Turati sostiene le riforme graduali; i rivoluzionari contestano la collaborazione con i governi borghesi. <b>Turati rifiuta</b> l'invito a entrare nel governo nel 1903, temendo una spaccatura del partito.</p></div></div>
+        <div class="card" style="margin-top:1rem"><h3>Riforme concrete</h3><p>Norme limitano il lavoro di donne e bambini; si sviluppano assicurazioni contro gli infortuni e forme di previdenza. Nel 1911 la legge Daneo-Credaro trasferisce allo Stato la gestione di molte scuole elementari comunali; nel 1912 nasce l'INA, legato al monopolio pubblico delle assicurazioni sulla vita. Sono passi avanti, non una tutela universale paragonabile a quella attuale.</p></div>
+    </section>
+<section class="section" id="economia">
+        <h2>3 · Il decollo industriale e il divario</h2><div class="detail-visuals"><figure><div class="detail-image" role="img" aria-label="Illustrazione: Banche e industria" style="background-position:66.667% 0%"></div><figcaption>Banche e industria</figcaption></figure><figure><div class="detail-image" role="img" aria-label="Illustrazione: La partenza degli emigranti" style="background-position:100% 0%"></div><figcaption>La partenza degli emigranti</figcaption></figure></div>
+        <div class="card"><p>Nel triangolo Torino–Milano–Genova crescono siderurgia, meccanica, elettricità e industria automobilistica. Le <a href="storia-giolitti-ripasso.html#glossario-banche"><b>banche miste</b></a> raccolgono risparmio e finanziano le imprese; lo Stato sostiene la domanda con commesse e protegge alcuni settori dalla concorrenza estera con dazi. Ferrovie e energia idroelettrica favoriscono i collegamenti e la produzione.</p><p>Il <a href="storia-giolitti-ripasso.html#glossario-protezionismo">protezionismo</a> aiuta alcune industrie e produttori, ma può aumentare i prezzi per i consumatori. Il Sud rimane prevalentemente agricolo, con grandi proprietà, bassi salari e infrastrutture insufficienti: non è immobile né uniforme, ma beneficia meno dell'industrializzazione. Le <a href="storia-giolitti-ripasso.html#glossario-rimesse">rimesse</a> degli emigranti sostengono molte famiglie, mentre la partenza sottrae manodopera e separa comunità.</p></div>
+        <div class="q" style="margin-top:1rem"><b>Collegamento:</b> protezionismo + investimenti + commesse → crescita industriale → più operai e sindacati → necessità di nuove risposte politiche.</div>
+    </section>
+<section class="section" id="nessi"><h2>Due catene da saper spiegare</h2><div class="grid2"><div class="card c-blue"><h3>Industria e società</h3><p>Banche e investimenti + commesse e dazi → crescita industriale → più lavoro salariato e organizzazioni → nuove richieste politiche. La crescita non implica benefici uguali per tutti.</p></div><div class="card c-orange"><h3>Divario ed emigrazione</h3><p>Povertà e opportunità insufficienti in molte aree → partenze anche verso le Americhe → rimesse alle famiglie, ma anche separazioni e cambiamenti nelle comunità.</p></div></div><p><a class="study-link" href="storia-giolitti-politica.html#libia">Collega: la propaganda presenta la Libia come destinazione per gli emigranti →</a></p></section>
+<section class="section" id="sintesi"><h2>Da ricordare</h2><div class="card c-green"><p>La neutralità dichiarata e le riforme convivono con repressioni; la crescita è diseguale e non elimina emigrazione e questione meridionale.</p><p><a class="study-link" href="storia-giolitti-ripasso.html#esercizi">Metti alla prova quello che hai studiato →</a></p></div></section>
+<nav class="page-links" aria-label="Navigazione tra capitoli"><a href="storia-giolitti-contesto.html">← Il contesto e la svolta liberale</a><a href="storia-giolitti-politica.html">Potere, alleanze e guerra di Libia →</a></nav><footer><p>ITIS C. Zuccante — Mestre · 5IB · 2026</p></footer></main>
+</body></html>

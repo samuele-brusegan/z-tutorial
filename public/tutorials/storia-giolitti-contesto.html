@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Era Giolittiana — Storia, 5ª Superiore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark:#0d1117; --bg-card:#161b22; --border:#30363d;
+            --text:#e6edf3; --text-muted:#8b949e;
+            --js-yellow:#f7df1e; --c-blue:#58a6ff; --c-green:#3fb950;
+            --c-purple:#bc8cff; --c-orange:#ffa657; --c-red:#f85149; --c-pink:#ff7b72;
+        }
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:'DM Sans',sans-serif;background:var(--bg-dark);color:var(--text);line-height:1.7;min-height:100vh}
+        .nav{position:fixed;top:0;left:0;right:0;z-index:100;background:#0d1117dd;backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:.75rem 0}
+        .nav-inner{max-width:1100px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;gap:1.5rem}
+        .nav-logo{font-family:'Space Mono',monospace;font-weight:700;font-size:1.1rem;color:var(--js-yellow);text-decoration:none;white-space:nowrap}
+        .nav-back{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--text-muted);text-decoration:none;margin-left:-.5rem;opacity:.7}
+        .nav-back:hover{color:var(--js-yellow)}
+        .container{max-width:1100px;margin:0 auto;padding:0 1.5rem 4rem}
+        .hero{padding:7rem 0 2.5rem;text-align:center}
+        .hero-badge{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--bg-dark);background:var(--js-yellow);padding:.2rem .7rem;border-radius:999px;font-weight:700;letter-spacing:.05em;display:inline-block;margin-bottom:1rem}
+        .hero h1{font-family:'Space Mono',monospace;font-size:clamp(1.7rem,4vw,2.6rem);font-weight:700;line-height:1.2}
+        .hero h1 .hl{color:var(--js-yellow)}
+        .hero-sub{margin-top:.8rem;font-size:1.05rem;color:var(--text-muted);max-width:620px;margin-left:auto;margin-right:auto}
+        .section{margin-top:3rem}
+        .section h2{font-family:'Space Mono',monospace;font-size:1.15rem;margin-bottom:1.2rem;display:flex;align-items:center;gap:.6rem}
+        .section h2::before{content:'';width:10px;height:10px;background:var(--js-yellow);border-radius:2px}
+        .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+        @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+        .card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.25rem}
+        .card h3{font-family:'Space Mono',monospace;font-size:.95rem;margin-bottom:.6rem}
+        .card ul{padding-left:1.2rem;font-size:.9rem}
+        .card li{margin-bottom:.35rem}
+        .card p{font-size:.9rem;color:var(--text-muted)}
+        .c-blue{border-left:4px solid var(--c-blue)} .c-green{border-left:4px solid var(--c-green)}
+        .c-orange{border-left:4px solid var(--c-orange)} .c-red{border-left:4px solid var(--c-red)}
+        .c-purple{border-left:4px solid var(--c-purple)} .c-pink{border-left:4px solid var(--c-pink)}
+        .h-blue{color:var(--c-blue)} .h-green{color:var(--c-green)} .h-orange{color:var(--c-orange)}
+        .h-red{color:var(--c-red)} .h-purple{color:var(--c-purple)} .h-pink{color:var(--c-pink)} .h-yellow{color:var(--js-yellow)}
+        /* timeline */
+        .tl{position:relative;padding-left:2.2rem}
+        .tl::before{content:'';position:absolute;left:.6rem;top:.3rem;bottom:.3rem;width:3px;background:linear-gradient(var(--c-blue),var(--js-yellow),var(--c-red));border-radius:2px}
+        .ev{position:relative;padding-bottom:1.1rem}
+        .ev::before{content:'';position:absolute;left:-1.75rem;top:.55rem;width:12px;height:12px;border-radius:50%;background:var(--c-green);border:3px solid var(--bg-dark)}
+        .ev.blue::before{background:var(--c-blue)} .ev.gold::before{background:var(--js-yellow)}
+        .ev.red::before{background:var(--c-red)} .ev.pink::before{background:var(--c-pink)}
+        .ev b{display:block;font-size:.95rem}
+        .ev span{font-size:.85rem;color:var(--text-muted)}
+        /* mind map */
+        .mind{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;text-align:center}
+        .core{background:var(--js-yellow);color:#000;font-weight:700;padding:.55rem 1.2rem;border-radius:999px;font-family:'Space Mono',monospace}
+        .node{background:var(--bg-card);border:1px solid var(--border);padding:.45rem .85rem;border-radius:999px;font-size:.82rem}
+        .node.ok{border-color:var(--c-green);color:var(--c-green)}
+        .node.mid{border-color:var(--js-yellow);color:var(--js-yellow)}
+        .node.bad{border-color:var(--c-red);color:var(--c-red)}
+        .arrow{color:var(--text-muted);font-size:.8rem}
+        /* bars */
+        .bars{display:flex;align-items:flex-end;gap:10px;height:120px;padding-top:8px}
+        .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+        .bar .v{font-size:.72rem;color:var(--text-muted);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+        .bar .col{width:100%;border-radius:6px 6px 0 0}
+        .b1{background:var(--c-blue)} .b2{background:var(--js-yellow)} .b3{background:var(--c-green)} .b4{background:var(--c-purple)}
+        .bar .l{font-size:.68rem;color:var(--text-muted);margin-top:6px;text-align:center}
+        .vs{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+        @media(max-width:640px){.vs{grid-template-columns:1fr}}
+        .q{background:var(--bg-card);border:1px dashed var(--js-yellow);border-radius:14px;padding:1.1rem 1.25rem;font-size:.9rem}
+        .q li{margin-bottom:.5rem}
+        .badge{display:inline-block;background:var(--js-yellow);color:#000;font-size:.65rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-left:6px;font-family:'JetBrains Mono',monospace}
+        .mnemonic{text-align:center;font-size:1.05rem}
+        .mnemonic b{color:var(--js-yellow)}
+        .ev{min-height:84px;padding-left:88px;padding-bottom:1.2rem}
+        .ev::after,.visual-card::before{content:'';display:block;background-image:url('/assets/img/giolitti/storia-griglia.png');background-size:400% 300%;background-repeat:no-repeat;border-radius:8px;aspect-ratio:1 / 1}
+        .ev::after{position:absolute;left:0;top:0;width:72px;height:auto}
+        .visual-card::before{width:min(100%, 150px);height:auto;margin-bottom:1rem}
+        .ev:nth-child(1)::after{background-position:0% 0%}.ev:nth-child(2)::after{background-position:33.333% 0%}.ev:nth-child(3)::after{background-position:66.667% 0%}.ev:nth-child(4)::after{background-position:100% 0%}.ev:nth-child(5)::after{background-position:0% 50%}.ev:nth-child(6)::after{background-position:33.333% 50%}.ev:nth-child(7)::after{background-position:66.667% 50%}.ev:nth-child(8)::after{background-position:100% 50%}
+        .visual-card.mediazione::before{background-position:0% 100%}.visual-card.contraddizioni::before{background-position:33.333% 100%}.visual-card.nord::before{background-position:66.667% 100%}.visual-card.sud::before{background-position:100% 100%}
+        .section p b,.section li b,.ev span b{color:var(--js-yellow)}
+        @media(max-width:480px){.ev{padding-left:78px;min-height:74px}.ev::after{width:60px;height:auto}.visual-card::before{width:min(100%, 120px)}}
+        .detail-visuals{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0}
+        .detail-visuals figure{margin:0;flex:1 1 145px;max-width:210px;color:var(--text-muted);font-size:.78rem;line-height:1.4}
+        .detail-image{width:100%;aspect-ratio:1;background-image:url('/assets/img/giolitti/approfondimenti.png');background-size:400% 200%;background-repeat:no-repeat;border-radius:10px;border:1px solid var(--border)}
+        .detail-visuals figcaption{padding:.35rem 0}
+        .section[id]{scroll-margin-top:5rem}
+        .study-nav{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.2rem}
+        .study-nav a{color:var(--text);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:.4rem .8rem;font-size:.85rem}
+        .study-nav a:hover,.study-nav a:focus-visible{border-color:var(--js-yellow);color:var(--js-yellow)}
+        .card p+p{margin-top:.8rem}.q details{padding:.75rem 0;border-top:1px solid var(--border)}
+        .q summary{cursor:pointer;font-weight:700;color:var(--text)}.q details p{margin-top:.6rem}
+        .comparison{width:100%;border-collapse:collapse;font-size:.9rem}.comparison th,.comparison td{text-align:left;vertical-align:top;padding:.7rem;border-bottom:1px solid var(--border)}
+        .comparison th{color:var(--js-yellow)}.table-wrap{overflow-x:auto}
+        .chapter-nav{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.5rem 0}.chapter-nav a{color:var(--text);border:1px solid var(--border);border-radius:8px;padding:.55rem .8rem;text-decoration:none}.chapter-nav a[aria-current=page]{border-color:var(--js-yellow);color:var(--js-yellow)}.audio-panel audio{width:100%;margin-top:.8rem}.audio-panel details{margin-top:.7rem}.page-links{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem}.page-links a{color:var(--js-yellow)}
+        footer{margin-top:4rem;text-align:center;color:var(--text-muted);font-size:.8rem}
+    </style>
+<link rel="stylesheet" href="/assets/giolitti-sync.css">
+<link rel="stylesheet" href="/assets/giolitti-studio.css?v=2">
+<script defer src="/assets/giolitti-sync.js"></script>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner"><a href="/" class="nav-logo">&lt;/&gt; Tutorial</a><a href="/" class="nav-back">← Tutti</a></div></nav>
+<main class="container"><header class="hero"><div class="hero-badge">ITIS ZUCCANTE — 5IB · STORIA · 2/5</div><h1>Il contesto e la svolta liberale</h1><p class="hero-sub">Dalla Belle Époque alla crisi di fine secolo.</p></header>
+<nav class="chapter-nav" aria-label="Capitoli"><a href="storia-giolitti.html">1. La mappa dell’età giolittiana</a><a aria-current="page" href="storia-giolitti-contesto.html">2. Il contesto e la svolta liberale</a><a href="storia-giolitti-economia.html">3. Lavoro, industria e Mezzogiorno</a><a href="storia-giolitti-politica.html">4. Potere, alleanze e guerra di Libia</a><a href="storia-giolitti-ripasso.html">5. Ripasso e verifica</a></nav>
+<section class="section study-guide"><h2>Prima di iniziare</h2><div class="card"><p>Alla fine del capitolo prova a rispondere:</p><ol><li>Che cosa cambia nella società di massa?</li><li>Perché scoppia la crisi italiana di fine secolo?</li><li>In che cosa consiste la svolta liberale?</li></ol><nav class="study-nav" aria-label="In questa pagina"><a href="#contesto">Belle Époque</a><a href="#crisi">Crisi e svolta</a><a href="#nessi">Cause e conseguenze</a><a href="#sintesi">Da ricordare</a></nav></div></section>
+<section class="card audio-panel" aria-label="Audio spiegazione"><h2>Ascolta la spiegazione</h2><p>Una spiegazione approfondita del capitolo, letta da una voce sintetica.</p><audio controls preload="none" src="/assets/audio/giolitti/sincronizzato-02.mp3">Il tuo browser non supporta l'audio.</audio><details><summary>Leggi la trascrizione</summary><p>Immaginiamo una grande città europea all'inizio del Novecento. Le strade si illuminano, il tram porta le persone al lavoro, il telefono accelera le comunicazioni. L'elettricità, il motore a scoppio, l'aereo e i progressi della medicina alimentano fiducia nel futuro. È ciò che ricordiamo come Belle Époque. Ma questa immagine luminosa racconta solo una parte della storia: il benessere è distribuito in modo diseguale e la vita di molti operai e contadini resta molto dura.</p><p>Anche il lavoro cambia. Il taylorismo scompone la produzione in operazioni misurate e ripetitive. Nelle fabbriche automobilistiche Ford la produzione in serie e la catena di montaggio aumentano la quantità di beni prodotti. C'è però un prezzo: gesti ripetuti e ritmi imposti possono rendere il lavoro impersonale e faticoso.</p><p>Intanto l'istruzione si diffonde e cresce la partecipazione politica. I partiti di massa organizzano lavoratori e sostenitori attorno a programmi e strutture permanenti. Le donne rivendicano istruzione, uguaglianza giuridica e diritto di voto. In Gran Bretagna Emmeline Pankhurst fonda nel 1903 la Women's Social and Political Union, legata al movimento delle suffragette. Nella cultura, artisti e pensatori mettono in discussione vecchie certezze: basti pensare alle avanguardie artistiche, alla relatività di Einstein e agli studi di Freud sull'inconscio.</p><p>E in Italia? La crisi esplode prima dell'inizio del nuovo secolo. Nel 1898 il rincaro del pane provoca proteste. A Milano il generale Bava Beccaris impiega l'esercito contro i manifestanti; la repressione causa vittime. Nel 1900 l'anarchico Gaetano Bresci assassina a Monza il re Umberto primo. È una fase di scontro durissimo tra istituzioni e società.</p><p>Il nuovo sovrano Vittorio Emanuele terzo affida nel 1901 il governo a Giuseppe Zanardelli. Giolitti, ministro dell'Interno, sostiene una svolta: le organizzazioni dei lavoratori sono una realtà con cui lo Stato deve fare i conti. Nel 1903 diventa presidente del Consiglio. La sua posizione non è socialista: vuole conservare le istituzioni liberali, aprendole però alle nuove richieste. Se i salari crescono, più persone possono comprare prodotti industriali; così la mediazione sociale può aiutare anche lo sviluppo economico. Resta da vedere fino a che punto questa idea sarà applicata nella pratica.</p><p>Allarghiamo ora lo sguardo alla società europea. La crescita delle città significa fabbriche e servizi, ma anche quartieri popolari affollati, bisogni sanitari e nuove forme di organizzazione collettiva. L'immagine della Belle Époque cambia a seconda di chi la guarda. Per una famiglia benestante può voler dire consumi, divertimenti e fiducia nella tecnica; per un operaio può significare giornate lunghe e un salario incerto. Le due esperienze esistono nello stesso momento.</p><p>Le innovazioni modificano sia le abitudini sia il modo di pensare. La luce elettrica estende le attività oltre il giorno; i trasporti riducono le distanze; telegrafo e telefono rendono più rapide le comunicazioni. Queste trasformazioni non arrivano dappertutto insieme. Non bisogna immaginare che, all'improvviso, ogni famiglia disponga delle stesse comodità. Il progresso tecnico apre possibilità, ma la loro diffusione dipende da reddito, luogo e scelte economiche.</p><p>In fabbrica il taylorismo propone di studiare tempi e movimenti, scomporre il lavoro e organizzarlo secondo criteri di efficienza. Ford applica la produzione in serie alle automobili e sviluppa la catena di montaggio. Il risultato è una maggiore produttività e la possibilità di ridurre i costi per unità prodotta. Per il lavoratore, però, ripetere una piccola operazione al ritmo della macchina può significare minore autonomia e maggiore fatica. Quando parli di questi processi, distingui quindi l'organizzazione scientifica del lavoro dalla specifica catena di montaggio.</p><p>La politica cambia con la società. Un partito di massa non è soltanto un gruppo di parlamentari: cerca aderenti, costruisce sedi e giornali, diffonde idee e organizza iniziative. Nel socialismo convivono visioni differenti. Il revisionista Eduard Bernstein sostiene una strada graduale e parlamentare; le correnti rivoluzionarie ritengono necessaria una rottura con l'ordine capitalistico. Il sindacalismo rivoluzionario dà grande rilievo all'azione diretta dei lavoratori e allo sciopero generale. Queste posizioni non vanno confuse con il progetto liberale di Giolitti.</p><p>Anche i nazionalisti organizzano il consenso, ma propongono obiettivi diversi: esaltano la forza della nazione, il prestigio internazionale e, in molti casi, l'espansione coloniale. In Italia l'Associazione nazionalistica nasce nel 1910. Il nazionalismo non coincide automaticamente con ogni forma di appartenenza nazionale: nelle sue versioni aggressive giustifica una politica di potenza e tende a subordinare conflitti sociali e diritti all'interesse della nazione.</p><p>Le donne sono protagoniste di battaglie per istruzione, lavoro e voto, pur essendo escluse da molti diritti politici. Le suffragette britanniche rendono visibile la questione attraverso una mobilitazione organizzata. In Italia l'allargamento elettorale del 1912 continua a riguardare soltanto gli uomini. È utile ricordarlo quando incontriamo l'espressione suffragio universale maschile: quella formula non comprende tutta la popolazione adulta.</p><p>Torniamo alla crisi italiana. L'aumento del prezzo del pane nel 1898 pesa sulle famiglie popolari, per le quali il cibo assorbe una parte molto grande del reddito. Le proteste incontrano la risposta dell'esercito. Non è solo un episodio di cronaca: mostra il problema del rapporto tra autorità e rivendicazioni sociali. L'assassinio di Umberto primo nel 1900 e l'avvento del governo Zanardelli aprono una fase diversa.</p><p>Quando Giolitti parla di mediazione, pensa a una società in cui l'antagonismo tra interessi non può essere cancellato con la forza. Lasciare spazio alla contrattazione può produrre salari e consumi maggiori e allo stesso tempo ridurre il rischio che i lavoratori considerino lo Stato soltanto un avversario. È un ragionamento politico ed economico insieme, non la promessa che ogni conflitto venga risolto pacificamente.</p></details></section>
+
+<section class="section" id="contesto">
+        <h2>Il contesto europeo: società di massa e Belle Époque</h2>
+        <div class="grid2">
+            <div class="card c-blue"><h3>Progresso e contraddizioni</h3><p>Tra fine Ottocento e 1914 la <b>Belle Époque</b> è associata a ottimismo, crescita urbana e innovazioni: elettricità, automobile, aereo, telefono e raggi X. I benefici sono però distribuiti in modo diseguale e convivono con povertà ed emigrazione.</p><p>Il <b>taylorismo</b> organizza il lavoro in operazioni misurate e ripetitive; Ford applica la produzione in serie e la catena di montaggio all'automobile. Aumenta la produttività, ma il lavoro diventa più ripetitivo.</p></div>
+            <div class="card c-purple"><h3>Nuove idee e partecipazione</h3><p>Scuola e alfabetizzazione favoriscono una più ampia partecipazione politica; nascono organizzazioni e <b>partiti di massa</b>. Le donne chiedono istruzione, uguaglianza e voto: in Gran Bretagna Emmeline Pankhurst fonda nel 1903 la WSPU, legata al movimento delle suffragette.</p><p>La relatività di Einstein e gli studi di Freud sull'inconscio mettono in discussione vecchie certezze; avanguardie come Cubismo ed Espressionismo sperimentano nuovi linguaggi.</p></div>
+        </div>
+    </section>
+<section class="section" id="crisi">
+        <h2>1 · Dalla crisi di fine secolo alla svolta liberale</h2><div class="detail-visuals"><figure><div class="detail-image" role="img" aria-label="Illustrazione: Le proteste per il pane a fine secolo" style="background-position:0% 0%"></div><figcaption>Le proteste per il pane a fine secolo</figcaption></figure><figure><div class="detail-image" role="img" aria-label="Illustrazione: La stampa e il dibattito politico" style="background-position:33.333% 100%"></div><figcaption>La stampa e il dibattito politico</figcaption></figure></div>
+        <div class="card"><p>Alla fine dell'Ottocento l'Italia vive una grave tensione sociale. Nel 1898 l'aumento del prezzo del pane provoca proteste; a Milano il generale Bava Beccaris le reprime con l'esercito. Nel 1900 l'assassinio di Umberto I chiude simbolicamente questa stagione. Con il governo Zanardelli (1901), Giolitti, ministro dell'Interno, sostiene una linea diversa: le <b>organizzazioni dei lavoratori</b> sono una realtà con cui confrontarsi.</p><p><b>Il ragionamento:</b> <b>salari più alti</b> possono aumentare i consumi → un <b>mercato interno più ampio</b> sostiene l'industria → integrare i lavoratori può rafforzare lo <b>Stato liberale</b>. Non è socialismo: Giolitti vuole conservare le istituzioni liberali adattandole alla società di massa.</p></div>
+        <figure class="card" style="padding:0;overflow:hidden;margin-top:1rem"><img src="/assets/img/giolitti/sciopero.png" alt="Illustrazione di lavoratori riuniti davanti a una fabbrica durante uno sciopero" style="width:100%;display:block" loading="lazy"><figcaption style="padding:.7rem 1rem;color:var(--text-muted)">Ricostruzione illustrata: lavoratori e conflitto sociale nell'Italia industriale.</figcaption></figure>
+    </section>
+<section class="section" id="nessi"><h2>Dagli eventi alle scelte</h2><div class="flow"><div class="card c-red"><h3>1 · Crisi</h3><p>Prezzo del pane e tensioni sociali → proteste e repressione nel 1898.</p></div><div class="card c-orange"><h3>2 · Nuova politica</h3><p>La repressione non elimina i conflitti → Zanardelli e Giolitti aprono alla mediazione.</p></div><div class="card c-green"><h3>3 · Obiettivo</h3><p>Integrare i lavoratori → rafforzare lo Stato liberale; l'esito dipende dalle scelte concrete.</p></div></div><p><a class="study-link" href="storia-giolitti-economia.html#sociale">Continua: come viene applicata la neutralità →</a></p></section>
+<section class="section" id="sintesi"><h2>Da ricordare</h2><div class="card c-green"><p>La modernizzazione europea amplia partecipazione e conflitti; dopo la repressione di fine secolo Giolitti propone mediazione per rafforzare lo Stato liberale.</p><p><a class="study-link" href="storia-giolitti-ripasso.html#esercizi">Metti alla prova quello che hai studiato →</a></p></div></section>
+<nav class="page-links" aria-label="Navigazione tra capitoli"><a href="storia-giolitti.html">← La mappa dell’età giolittiana</a><a href="storia-giolitti-economia.html">Lavoro, industria e Mezzogiorno →</a></nav><footer><p>ITIS C. Zuccante — Mestre · 5IB · 2026</p></footer></main>
+</body></html>
