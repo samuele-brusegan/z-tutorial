@@ -6,7 +6,7 @@ $catNames = [
     'js'  => 'JavaScript', 'html' => 'HTML',   'css'  => 'CSS',
     'db'  => 'Database',   'git'  => 'Git',    'net'  => 'Networking',
     'networking' => 'Networking', 'java' => 'Java', 'algo' => 'Algoritmi',
-    'math' => 'Matematica', 'storia' => 'Storia',
+    'math' => 'Matematica', 'storia' => 'Storia', 'gpoi' => 'GPOI',
 ];
 $levelNames = [
     'easy'   => 'facile',  'medium' => 'medio',  'hard' => 'difficile',
@@ -124,6 +124,7 @@ $levelNames = [
         .card-category.algo  { color: var(--c-green);    background: #3fb95018; }
         .card-category.math  { color: #a78bfa;           background: #a78bfa18; }
         .card-category.storia { color: var(--c-orange);  background: #ffa65718; }
+        .card-category.gpoi  { color: #ffb454;           background: #ffb45418; }
         .card-title {
             font-family: 'Space Mono', monospace; font-size: 1rem;
             font-weight: 700; line-height: 1.35; margin-bottom: 0.4rem;
@@ -189,6 +190,7 @@ $levelNames = [
         <button class="filter-btn" data-filter="algo">Algoritmi</button>
         <button class="filter-btn" data-filter="math">Matematica</button>
         <button class="filter-btn" data-filter="storia">Storia</button>
+        <button class="filter-btn" data-filter="gpoi">GPOI</button>
         <button class="filter-btn" data-filter="easy">Facile</button>
         <button class="filter-btn" data-filter="medium">Medio</button>
         <button class="filter-btn" data-filter="hard">Difficile</button>

@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPOI — Principi di Economia | Ripasso Visuale</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --card: #171b22;
+    --card2: #1e242e;
+    --ink: #e8ecf1;
+    --muted: #9aa4b2;
+    --accent: #6ea8fe;
+    --green: #5ad8a0;
+    --orange: #ffb454;
+    --red: #ff7a7a;
+    --purple: #c792ea;
+    --border: #2a3240;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    text-align: center;
+    padding: 3rem 1.5rem 2rem;
+    background: linear-gradient(135deg, #16213a 0%, #0f1115 70%);
+    border-bottom: 1px solid var(--border);
+  }
+  header h1 { font-size: 2.2rem; letter-spacing: -0.5px; }
+  header p { color: var(--muted); margin-top: .4rem; }
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(15,17,21,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: .4rem; flex-wrap: wrap;
+    padding: .6rem 1rem; justify-content: center;
+  }
+  nav a {
+    color: var(--muted); text-decoration: none;
+    font-size: .85rem; padding: .3rem .8rem;
+    border-radius: 999px; border: 1px solid transparent;
+    transition: .15s;
+  }
+  nav a:hover { color: var(--ink); border-color: var(--border); background: var(--card); }
+  main { max-width: 1000px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  section { margin-bottom: 3.5rem; scroll-margin-top: 70px; }
+  h2 {
+    font-size: 1.5rem; margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: .6rem;
+  }
+  h2 .num {
+    background: var(--accent); color: #0b1526;
+    width: 2rem; height: 2rem; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 1rem; font-weight: 700; flex-shrink: 0;
+  }
+  h3 { font-size: 1.1rem; margin: 1.4rem 0 .6rem; color: var(--accent); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1rem;
+  }
+  .grid { display: grid; gap: 1rem; }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .pill {
+    display: inline-block; font-size: .72rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .5px;
+    padding: .15rem .6rem; border-radius: 999px; margin-bottom: .5rem;
+  }
+  .pill-blue   { background: #1d3a6b; color: #9dc4ff; }
+  .pill-green  { background: #134a37; color: #7fe6bb; }
+  .pill-orange { background: #5a3a14; color: #ffc98a; }
+  .pill-purple { background: #3d2a56; color: #d9b8ff; }
+  .pill-red    { background: #5a2222; color: #ffabab; }
+  .def {
+    border-left: 4px solid var(--accent);
+    background: var(--card2);
+    padding: 1rem 1.2rem; border-radius: 0 12px 12px 0;
+    margin: 1rem 0;
+  }
+  .def strong { color: var(--accent); }
+  ul.tight { padding-left: 1.3rem; }
+  ul.tight li { margin: .35rem 0; }
+  .muted { color: var(--muted); }
+  .eg {
+    font-size: .85rem; color: var(--muted);
+    background: #131720; border-radius: 8px;
+    padding: .5rem .8rem; margin-top: .6rem;
+    border: 1px dashed var(--border);
+  }
+  .eg b { color: var(--orange); }
+
+  /* Flusso gestione aziendale */
+  .flow {
+    display: flex; align-items: stretch; gap: 0;
+    flex-wrap: wrap; margin: 1rem 0;
+  }
+  .flow .step {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: .8rem 1rem;
+    flex: 1; min-width: 140px;
+    text-align: center;
+    position: relative;
+  }
+  .flow .step .t { font-weight: 700; font-size: .9rem; }
+  .flow .step .s { font-size: .78rem; color: var(--muted); }
+  .flow .arrow {
+    align-self: center; color: var(--accent);
+    font-size: 1.4rem; padding: 0 .35rem;
+  }
+
+  /* Tabelle */
+  table {
+    width: 100%; border-collapse: collapse;
+    font-size: .92rem; margin: .8rem 0;
+  }
+  th, td {
+    text-align: left; padding: .6rem .8rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th { color: var(--accent); font-size: .8rem; text-transform: uppercase; letter-spacing: .5px; }
+  tr:hover td { background: #1a2029; }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 2rem; margin: 1rem 0; }
+  .timeline::before {
+    content: ""; position: absolute; left: .55rem; top: .4rem; bottom: .4rem;
+    width: 3px; background: linear-gradient(var(--accent), var(--purple));
+    border-radius: 2px;
+  }
+  .tl-item { position: relative; margin-bottom: 1.1rem; }
+  .tl-item::before {
+    content: ""; position: absolute; left: -1.62rem; top: .35rem;
+    width: .8rem; height: .8rem; border-radius: 50%;
+    background: var(--accent); border: 3px solid var(--bg);
+  }
+  .tl-item .year { font-weight: 800; color: var(--purple); font-size: .85rem; }
+  .tl-item .name { font-weight: 700; }
+
+  /* Principi */
+  .principio {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1rem 1.2rem; margin-bottom: .8rem;
+    display: flex; gap: 1rem;
+  }
+  .principio .n {
+    font-size: 1.5rem; font-weight: 800; color: var(--accent);
+    min-width: 2rem; text-align: center;
+  }
+  .principio h4 { font-size: 1rem; margin-bottom: .25rem; }
+  .principio p { font-size: .88rem; color: var(--muted); }
+  .missing { opacity: .45; font-style: italic; }
+
+  /* Verdetto scienza */
+  .verdict { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .verdict .col {
+    flex: 1; min-width: 220px; border-radius: 12px; padding: 1rem 1.2rem;
+    border: 1px solid var(--border);
+  }
+  .verdict .si { background: #12271e; border-color: #1f5c42; }
+  .verdict .no { background: #2a1717; border-color: #5c2a2a; }
+  .verdict h4 { margin-bottom: .5rem; }
+
+  /* Quiz */
+  .quiz-q { margin-bottom: 1.2rem; }
+  .quiz-q p { font-weight: 600; margin-bottom: .5rem; }
+  .quiz-q button.opt {
+    display: block; width: 100%; text-align: left;
+    background: var(--card2); color: var(--ink);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: .6rem .9rem; margin: .3rem 0; cursor: pointer;
+    font-size: .9rem; transition: .15s;
+  }
+  .quiz-q button.opt:hover { border-color: var(--accent); }
+  .quiz-q button.opt.correct { background: #134a37; border-color: var(--green); }
+  .quiz-q button.opt.wrong { background: #5a2222; border-color: var(--red); }
+  .reveal {
+    background: none; border: 1px dashed var(--border); color: var(--muted);
+    border-radius: 8px; padding: .35rem .9rem; cursor: pointer; font-size: .82rem;
+  }
+  .answer { display: none; margin-top: .5rem; padding: .6rem .9rem;
+    background: #12271e; border-radius: 8px; font-size: .88rem; }
+  footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 2rem; }
+
+  /* Percorso visuale e schemi */
+  html { scroll-behavior: smooth; }
+  body { background: radial-gradient(circle at 85% 0%, #202d48 0, transparent 33rem), var(--bg); }
+  header { padding: 4rem 1.5rem 3rem; }
+  header h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; }
+  header p { max-width: 650px; margin: .8rem auto 0; }
+  nav { justify-content: center; }
+  nav a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+  main { max-width: 1100px; }
+  section { scroll-margin-top: 100px; }
+  .overview { padding: 1.5rem; background: linear-gradient(135deg, #1d2c45, #171b22); }
+  .eyebrow { color: var(--green); text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; font-weight: 800; }
+  .overview h2 { margin: .3rem 0; font-size: clamp(1.4rem, 3vw, 2rem); }
+  .overview > p { color: #b9c5d4; max-width: 70ch; }
+  .map { display: grid; grid-template-columns: repeat(5, 1fr); gap: .65rem; margin-top: 1.2rem; }
+  .map a { position: relative; display: flex; flex-direction: column; gap: .2rem; padding: 1rem; min-height: 120px; background: #111a29; border: 1px solid #344762; border-radius: 12px; color: var(--ink); text-decoration: none; }
+  .map a:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .map .map-number { color: var(--green); font-size: .75rem; font-weight: 800; }
+  .map small { color: #aab8ca; line-height: 1.35; }
+  .visual { background: #111a25; border: 1px solid #30435b; border-radius: 16px; padding: 1.25rem; margin: 1rem 0 1.5rem; }
+  .visual-title { color: #a8caff; font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; margin-bottom: .8rem; }
+  .visual-row { display: flex; align-items: stretch; gap: .6rem; }
+  .visual-node { flex: 1; background: #202d3d; border-radius: 10px; padding: .8rem; text-align: center; }
+  .visual-node strong, .visual-node span { display: block; }
+  .visual-node span { color: #bdcbd9; font-size: .82rem; }
+  .visual-arrow { align-self: center; color: var(--green); font-size: 1.5rem; font-weight: bold; }
+  .visual-note { margin-top: .8rem; color: #b7c7da; font-size: .88rem; }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .compare > div { padding: 1rem; background: #202d3d; border-radius: 10px; }
+  .compare strong { color: var(--green); }
+  .principle-map { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin: 1rem 0 1.5rem; }
+  .principle-map div { background: #202d3d; border-radius: 10px; padding: .9rem; }
+  .principle-map b, .principle-map span { display: block; }
+  .principle-map b { color: var(--green); font-size: .8rem; }
+  .principle-map span { font-size: .85rem; color: #c4d0df; }
+  .card, .principio { box-shadow: 0 8px 24px #0002; }
+  .principio .n { color: #0f1925; background: var(--accent); border-radius: 10px; height: 2.5rem; min-width: 2.5rem; line-height: 2.5rem; font-size: 1.1rem; }
+  #principi > .principio:nth-of-type(-n+4) { border-left: 6px solid #e9c078; }
+  #principi > .principio:nth-of-type(-n+4) .n { background: #e9c078; color: #3e321f; }
+  #principi > .principio:nth-of-type(n+5):nth-of-type(-n+7) { border-left: 6px solid #83b3a2; }
+  #principi > .principio:nth-of-type(n+5):nth-of-type(-n+7) .n { background: #83b3a2; color: #153f3b; }
+  #principi > .principio:nth-of-type(n+8) { border-left: 6px solid #9db0ce; }
+  #principi > .principio:nth-of-type(n+8) .n { background: #9db0ce; color: #203957; }
+  .quiz-q button.opt { font-family: inherit; }
+  .quiz-feedback { margin-top: .6rem; font-size: .9rem; font-weight: 700; }
+  .quiz-feedback.good { color: var(--green); } .quiz-feedback.bad { color: #ffabab; }
+  .table-wrap { overflow-x: auto; }
+  @media (max-width: 700px) {
+    nav { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; }
+    nav a { white-space: nowrap; }
+    .map { grid-template-columns: repeat(2, 1fr); }
+    .map a { min-height: 100px; }
+    .visual-row { flex-direction: column; }
+    .visual-arrow { transform: rotate(90deg); line-height: 1; }
+    .principle-map { grid-template-columns: 1fr; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .flow { flex-direction: column; gap: .4rem; }
+    .flow .arrow { transform: rotate(90deg); line-height: 1; }
+    section { scroll-margin-top: 65px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  /* Nuovo tema: quaderno visuale ad alto contrasto */
+  :root {
+    --bg: #f4f1e9;
+    --card: #fffdf8;
+    --card2: #eef3f4;
+    --ink: #172b3a;
+    --muted: #586b77;
+    --accent: #225f9e;
+    --green: #147a66;
+    --orange: #b85c14;
+    --red: #ae3f42;
+    --purple: #704a9c;
+    --border: #d5dfe0;
+  }
+  body {
+    background:
+      radial-gradient(ellipse at 10% 0%, #d9e8f2 0, transparent 34rem),
+      radial-gradient(ellipse at 95% 28%, #f5e4cb 0, transparent 28rem),
+      var(--bg);
+    color: var(--ink);
+  }
+  header {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(3.5rem, 8vw, 6.5rem) 1.5rem 4rem;
+    color: #fff;
+    background: linear-gradient(125deg, #102d4a 0%, #205c80 58%, #16806e 130%);
+    border: 0;
+    text-align: left;
+  }
+  header::after {
+    content: "↗";
+    position: absolute;
+    right: max(8vw, calc((100vw - 1050px) / 2));
+    top: 50%;
+    transform: translateY(-50%) rotate(10deg);
+    font-size: clamp(8rem, 22vw, 18rem);
+    line-height: .8;
+    font-weight: 900;
+    color: #ffffff12;
+    pointer-events: none;
+  }
+  header h1, header p { position: relative; z-index: 1; max-width: 1050px; margin-left: auto; margin-right: auto; }
+  header h1 { font-size: clamp(2.2rem, 6vw, 4.4rem); letter-spacing: -.055em; }
+  header p { color: #d6e9f1; font-size: 1.05rem; }
+  nav {
+    background: #fffdf8ee;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 5px 20px #172b3a0b;
+  }
+  nav a { color: #455d6c; font-weight: 700; }
+  nav a:hover { color: var(--accent); background: #e9f1f4; }
+  main { max-width: 1100px; padding-top: 2.5rem; }
+  section { margin-bottom: 4.5rem; }
+  h2 { font-size: clamp(1.55rem, 3vw, 2rem); letter-spacing: -.03em; color: #15344b; margin-bottom: 1.4rem; }
+  h2 .num {
+    background: var(--ink); color: #fff;
+    width: 2.5rem; height: 2.5rem; border-radius: 50%;
+    box-shadow: 0 5px 12px #172b3a22;
+  }
+  h3 { color: #167360; font-size: 1.15rem; letter-spacing: -.01em; }
+  .card, .principio {
+    background: var(--card);
+    border: 1px solid #dbe2df;
+    box-shadow: 0 8px 24px #243d4d0a, 0 2px 5px #243d4d08;
+  }
+  .card { border-radius: 18px; padding: 1.35rem 1.5rem; }
+  .overview {
+    border: 1px solid #cbdde3;
+    background: linear-gradient(135deg, #e5f0f3, #fffdf8 72%);
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+    box-shadow: 0 16px 40px #19425a12;
+  }
+  .overview h2 { margin-top: .35rem; }
+  .overview > p { color: #435d6b; }
+  .eyebrow, .map .map-number { color: #08705d; }
+  .map { gap: .75rem; }
+  .map a {
+    min-height: 132px;
+    color: var(--ink);
+    background: #fffefa;
+    border: 1px solid #d3dfdf;
+    border-radius: 14px;
+    box-shadow: 0 5px 14px #1a35420a;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .map a:hover { border-color: #5595af; transform: translateY(-4px); box-shadow: 0 12px 22px #1a35421a; }
+  .map a strong { font-size: 1.08rem; }
+  .map small { color: #596e79; }
+  .visual {
+    background: linear-gradient(135deg, #e6f0f3, #f8f8f1);
+    border: 1px solid #cfdddf;
+    box-shadow: inset 4px 0 #238271, 0 7px 18px #203b4808;
+    padding: 1.4rem;
+  }
+  .visual-title { color: #176b61; }
+  .visual-node { color: #17334a; background: #fffefa; border: 1px solid #d5e1e0; box-shadow: 0 3px 9px #1836470a; }
+  .visual-node span { color: #506774; }
+  .visual-arrow { color: #147a66; }
+  .visual-note { color: #435d6b; }
+  .compare > div, .principle-map div { background: #fffefa; border: 1px solid #d5e1e0; }
+  .compare strong, .principle-map b { color: #167360; }
+  .principle-map span { color: #506774; }
+  .def { background: #edf3f4; }
+  .eg { color: #4f626d; background: #f3f5f3; border-color: #cbd7d8; }
+  .flow .step { background: #edf3f4; border-color: #d3dfdf; }
+  .flow .step .s { color: #586b77; }
+  .flow .arrow { color: #167360; }
+  .pill-blue { background: #dfebf5; color: #194f7c; }
+  .pill-green { background: #dcefe8; color: #12624f; }
+  .pill-orange { background: #f8e8d6; color: #8e4710; }
+  .pill-purple { background: #ece4f5; color: #624087; }
+  .pill-red { background: #f5e1df; color: #95383a; }
+  table { border-radius: 14px; overflow: hidden; background: #fffdf8; }
+  th { color: #1b6481; background: #e9f1f2; }
+  th, td { border-color: #dce4e2; }
+  tr:hover td { background: #f0f5f3; }
+  .principio { border-radius: 16px; padding: 1.1rem 1.25rem; align-items: flex-start; }
+  .principio .n { flex: 0 0 2.7rem; text-align: center; color: #fff; background: #225f9e; }
+  .principio h4 { color: #18374d; }
+  .principio p { color: #526570; }
+  .timeline::before { background: linear-gradient(var(--green), var(--purple)); }
+  .tl-item::before { background: var(--green); border-color: var(--bg); }
+  .tl-item .year { color: var(--purple); }
+  .verdict .si { background: #e5f2eb; border-color: #b5d8c5; }
+  .verdict .no { background: #f7e9e6; border-color: #e4c0ba; }
+  .quiz-q button.opt {
+    color: #203b4d; background: #f5f7f5; border-color: #d7e0df;
+    padding: .75rem 1rem; transition: .16s ease;
+  }
+  .quiz-q button.opt:hover { border-color: #3888a5; background: #edf5f6; transform: translateX(3px); }
+  .quiz-q button.opt.correct { color: #135b48; background: #dff1e7; border-color: #4a9a77; }
+  .quiz-q button.opt.wrong { color: #8a3034; background: #f7e5e2; border-color: #c76d68; }
+  .answer { color: #174f40; background: #e5f2eb; }
+  .reveal { color: #255e79; border-color: #8cabb6; }
+  .quiz-feedback.good { color: #12624f; }
+  .quiz-feedback.bad { color: #95383a; }
+  footer { color: #586b77; }
+  @media (max-width: 700px) {
+    header { text-align: center; padding: 3.2rem 1rem 2.7rem; }
+    header::after { right: -1rem; top: 1rem; transform: none; font-size: 9rem; }
+    header p { font-size: .95rem; }
+    main { padding: 1.25rem .9rem 3rem; }
+    section { margin-bottom: 3.4rem; }
+    .map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .map a:last-child { grid-column: 1 / -1; min-height: 95px; }
+    .visual { padding: 1rem; }
+    .compare { grid-template-columns: 1fr; }
+    .card { padding: 1.1rem; }
+  }
+  .factor-map { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .factor-axis { display: grid; gap: .45rem; padding: 1rem; border: 1px solid #d5e1e0; border-radius: 12px; background: #fffefa; }
+  .factor-axis b { color: #176b61; font-size: .8rem; letter-spacing: .04em; }
+  .factor-axis span { color: #405967; font-size: .9rem; }
+  .utility-chart { max-width: 700px; display: grid; gap: .65rem; }
+  .utility-bar { display: grid; grid-template-columns: minmax(130px, 1fr) 2fr; align-items: center; gap: .8rem; color: #405967; font-size: .88rem; }
+  .utility-bar i { display: block; width: var(--bar); height: 1.1rem; border-radius: 999px; background: linear-gradient(90deg, #177b69, #58ae91); }
+  @media (max-width: 700px) {
+    .factor-map { grid-template-columns: 1fr; }
+    .utility-bar { grid-template-columns: 1fr; gap: .25rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  }
+  /* Infografiche editoriali: illustrazione centrale, testo e percorso */
+  .infographic {
+    margin: 1.2rem 0 1.7rem;
+    padding: clamp(1rem, 2.4vw, 1.7rem);
+    border: 1px solid #d1ddda;
+    border-radius: 20px;
+    background: #fffdf8;
+    box-shadow: 0 12px 30px #203b480c;
+    overflow: hidden;
+  }
+  .info-heading { grid-area: head; align-self: center; }
+  .info-kicker { color: #147a66; font-size: .7rem; font-weight: 900; letter-spacing: .12em; }
+  .info-heading h3 { color: #17354a; font-size: clamp(1.25rem, 2.2vw, 1.8rem); line-height: 1.13; margin: .4rem 0 .55rem; }
+  .info-heading p { color: #526873; font-size: .92rem; max-width: 34ch; }
+  .scarcity-graphic { display: grid; grid-template-columns: minmax(180px, .8fr) minmax(300px, 1.55fr) minmax(150px, .7fr); grid-template-areas: "head art side"; align-items: center; gap: .7rem; background: linear-gradient(110deg,#f1f6f3,#fffdf8 48%,#fbf0df); }
+  .info-art { width: 100%; height: auto; overflow: visible; }
+  .info-side { display: grid; gap: .45rem; border-left: 2px solid #d8e3df; padding-left: 1rem; }
+  .info-side div:not(.info-down):not(.info-stamp) { display: grid; gap: .1rem; }
+  .info-side b { color: #187b69; font-size: .72rem; letter-spacing: .08em; }
+  .info-side span { color: #405967; font-size: .84rem; line-height: 1.35; }
+  .info-down { color: #da8739; font-weight: 900; }
+  .info-stamp { margin-top: .3rem; padding: .55rem .7rem; border-radius: 8px; color: #71400f; background: #f8e7cc; font-size: .78rem; font-weight: 800; }
+  .company-graphic { background: linear-gradient(135deg,#f1f6f3,#fffdf8); }
+  .company-flow { display: grid; grid-template-columns: 115px minmax(0,1fr) 115px; gap: .7rem; align-items: center; margin-top: .5rem; }
+  .company-label { display: grid; gap: .35rem; padding: .75rem; border-radius: 12px; text-align: center; }
+  .company-label b { font-size: .7rem; letter-spacing: .1em; }
+  .company-label span { font-size: .84rem; line-height: 1.4; }
+  .label-in { color: #275c79; background: #e3eef4; }
+  .label-out { color: #12624f; background: #e1f0e8; }
+  .factory-art { width: 100%; height: auto; }
+  .company-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem; padding-top: .25rem; color: #526873; font-size: .77rem; }
+  .company-legend span { display: inline-flex; align-items: center; gap: .35rem; }
+  .legend-dot { width: .65rem; height: .65rem; border-radius: 50%; }
+  .dot-blue { background: #5088a6; } .dot-orange { background: #e78536; } .dot-green { background: #187b69; }
+  .principles-graphic { background: linear-gradient(115deg,#f0f5f2,#fffdf8); }
+  .principle-river { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: .75rem; margin-top: 1.25rem; }
+  .river-stage { min-height: 155px; position: relative; display: flex; flex-direction: column; justify-content: center; gap: .3rem; padding: 1rem; border-radius: 48% 48% 18px 18px / 28% 28% 18px 18px; text-align: center; overflow: hidden; }
+  .river-stage::before { content: ""; position: absolute; width: 110px; height: 110px; border: 1px solid #ffffff80; border-radius: 50%; left: 50%; top: -48px; transform: translateX(-50%); }
+  .river-stage b, .river-stage strong, .river-stage span, .river-stage i { position: relative; }
+  .river-stage b { font-size: .72rem; letter-spacing: .13em; }
+  .river-stage strong { font-size: 1.15rem; }
+  .river-stage span { font-size: .85rem; }
+  .river-stage i { font-size: .67rem; font-style: normal; opacity: .86; }
+  .stage-one { background: #e9c078; color: #3e321f; }
+  .stage-two { background: #83b3a2; color: #153f3b; }
+  .stage-three { background: #9db0ce; color: #203957; }
+  .river-arrow { font-size: 1.5rem; color: #597987; }
+  .river-baseline { display: flex; align-items: center; gap: .55rem; margin: .8rem 3% 0; color: #637680; font-size: .65rem; font-weight: 900; letter-spacing: .08em; }
+  .river-baseline i { height: 2px; flex: 1; background: #9eb1b1; }
+  @media (max-width: 760px) {
+    .scarcity-graphic { grid-template-columns: 1fr 1.25fr; grid-template-areas: "head head" "art side"; }
+    .info-heading p { max-width: 60ch; }
+    .company-flow { grid-template-columns: 1fr; }
+    .company-label { grid-template-columns: auto 1fr; align-items: center; text-align: left; }
+    .company-label span br { display: none; }
+    .principle-river { grid-template-columns: 1fr; gap: .35rem; }
+    .river-stage { min-height: 110px; border-radius: 18px; }
+    .river-arrow { justify-self: center; transform: rotate(90deg); line-height: 1; }
+    .river-baseline { display: none; }
+  }
+  @media (max-width: 480px) {
+    .scarcity-graphic { grid-template-columns: 1fr; grid-template-areas: "head" "art" "side"; }
+    .info-side { grid-template-columns: 1fr auto 1fr; align-items: center; border-left: 0; border-top: 2px solid #d8e3df; padding: .75rem 0 0; }
+    .info-down { transform: rotate(-90deg); }
+    .info-stamp { grid-column: 1 / -1; }
+  }
+
+  #simulazione { scroll-margin-top: 100px; }
+  .quiz-intro { display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: linear-gradient(110deg,#fff7e6,#fffdf8); }
+  .quiz-intro p { color: #526873; max-width: 68ch; }
+  .quiz-score { display: grid; min-width: 100px; text-align: center; padding: .6rem 1rem; border-radius: 14px; background: #173b50; color: white; }
+  .quiz-score strong { font-size: 2rem; line-height: 1; }
+  .quiz-score span, .quiz-score small { font-size: .75rem; }
+  .question-tag { display: inline-block; margin-bottom: .4rem; color: #176b61; font-size: .7rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+  .written-q { border-left: 5px solid #e5ad54; }
+  .quiz-reset { display: block; margin: 1rem auto; padding: .7rem 1.1rem; border: 1px solid #9eb5bb; border-radius: 10px; background: #fffdf8; color: #214b61; font: inherit; font-weight: 700; cursor: pointer; }
+  .quiz-reset:hover { background: #eaf2f2; }
+  @media (max-width: 700px) { .quiz-intro { align-items: stretch; flex-direction: column; } .quiz-score { grid-template-columns: auto auto; align-items: center; gap: .2rem .7rem; } .quiz-score strong { grid-row: span 2; } }
+
+  /* Tema scuro ripristinato */
+  :root {
+    --bg: #0d1218;
+    --card: #151d26;
+    --card2: #1c2834;
+    --ink: #edf2f5;
+    --muted: #a5b2bd;
+    --accent: #83b8ff;
+    --green: #69d3ab;
+    --orange: #ffc176;
+    --red: #ff8d8d;
+    --purple: #d0a7f2;
+    --border: #2e3b49;
+  }
+  body {
+    background: radial-gradient(ellipse at 12% 0%, #1a2d40 0, transparent 36rem), radial-gradient(ellipse at 95% 25%, #302718 0, transparent 30rem), var(--bg);
+    color: var(--ink);
+  }
+  header { color: var(--ink); background: linear-gradient(125deg,#101d2b,#183d56 65%,#14584d); border-color: var(--border); }
+  header p { color: #c0d2df; }
+  nav { background: #0d1218ed; border-color: var(--border); }
+  nav a { color: #b3c0cb; }
+  nav a:hover { color: #fff; background: #1a2835; border-color: #3d5162; }
+  h2 { color: #e8f1f7; }
+  h3 { color: #82d7bd; }
+  .card, .principio { background: var(--card); border-color: var(--border); box-shadow: 0 8px 24px #0003; }
+  .overview { background: linear-gradient(135deg,#172b3c,#151d26 72%); border-color: #304a5d; }
+  .overview > p { color: #c1d0da; }
+  .eyebrow, .map .map-number { color: #78d6b8; }
+  .map a { color: var(--ink); background: #101922; border-color: #35495a; box-shadow: 0 5px 14px #0003; }
+  .map a:hover { border-color: #75b9d1; box-shadow: 0 12px 22px #0005; }
+  .map small { color: #b4c2cd; }
+  .visual { color: var(--ink); background: #141e28; border-color: #344859; }
+  .visual-title { color: #a6ceff; }
+  .visual-node, .compare > div, .principle-map div, .factor-axis { color: var(--ink); background: #202d39; border-color: #394a58; }
+  .visual-node span, .visual-note, .factor-axis span, .principle-map span { color: #c0ccd5; }
+  .compare strong, .principle-map b, .factor-axis b { color: #79d7b9; }
+  .def { background: #1d2934; }
+  .eg { color: #c1cbd3; background: #111820; border-color: #394755; }
+  .flow .step { color: var(--ink); background: #1c2834; border-color: #354552; }
+  .flow .step .s { color: #b3c0ca; }
+  .pill-blue { background: #1d3a56; color: #afd0ff; }
+  .pill-green { background: #174438; color: #91e7c8; }
+  .pill-orange { background: #50371e; color: #ffd09a; }
+  .pill-purple { background: #3c2d50; color: #dfc3fa; }
+  .pill-red { background: #4b282b; color: #ffb2b2; }
+  table { color: var(--ink); background: #151d26; }
+  th { color: #a6ceff; background: #1d2a37; }
+  th, td { border-color: #344250; }
+  tr:hover td { background: #202b36; }
+  .principio h4 { color: #f0f4f7; }
+  .principio p { color: #b9c5ce; }
+  .principio .n { color: #10202b; }
+  #principi > .principio:nth-of-type(-n+4) { background: linear-gradient(100deg,#30291b,#151d26 45%); border-color: #66542d; border-left-color: #e9c078; }
+  #principi > .principio:nth-of-type(-n+4) .n { background: #e9c078; color: #3e321f; }
+  #principi > .principio:nth-of-type(n+5):nth-of-type(-n+7) { background: linear-gradient(100deg,#18352e,#151d26 45%); border-color: #31594b; border-left-color: #83b3a2; }
+  #principi > .principio:nth-of-type(n+5):nth-of-type(-n+7) .n { background: #83b3a2; color: #153f3b; }
+  #principi > .principio:nth-of-type(n+8) { background: linear-gradient(100deg,#1c2d42,#151d26 45%); border-color: #3a506e; border-left-color: #9db0ce; }
+  #principi > .principio:nth-of-type(n+8) .n { background: #9db0ce; color: #203957; }
+  .timeline::before { background: linear-gradient(var(--accent),var(--purple)); }
+  .tl-item::before { border-color: var(--bg); }
+  .tl-item .year { color: #d3b3f1; }
+  .verdict .si { color: #d7f4e4; background: #142b23; border-color: #286047; }
+  .verdict .no { color: #ffe1dc; background: #321e20; border-color: #704044; }
+  .infographic { color: var(--ink); background: #151f29; border-color: #354959; box-shadow: 0 12px 30px #0004; }
+  .info-kicker { color: #76d8b8; }
+  .info-heading h3 { color: #edf3f6; }
+  .info-heading p { color: #becbd4; }
+  .scarcity-graphic { background: linear-gradient(110deg,#172a31,#17232d 50%,#302519); }
+  .info-side { border-color: #425361; }
+  .info-side b { color: #7dd8b6; }
+  .info-side span { color: #c5d0d7; }
+  .info-stamp { color: #ffe0b0; background: #4b351e; }
+  .company-graphic, .principles-graphic { background: linear-gradient(135deg,#172630,#151d26); }
+  .label-in { color: #b9d9f1; background: #203c50; }
+  .label-out { color: #bcebd7; background: #1d4438; }
+  .company-legend, .river-baseline { color: #bdc9d1; }
+  .river-baseline i { background: #617581; }
+  .river-arrow { color: #b3c6d1; }
+  .quiz-intro { background: linear-gradient(110deg,#352a1c,#151d26); }
+  .quiz-intro p { color: #c2ccd3; }
+  .quiz-score { background: #24485d; color: #f1f7fb; }
+  .question-tag { color: #7ed8ba; }
+  .quiz-q button.opt { color: #e5edf2; background: #202b36; border-color: #3b4a57; }
+  .quiz-q button.opt:hover { border-color: #80cbe1; background: #263845; }
+  .quiz-q button.opt.correct { color: #c5f3dc; background: #174437; border-color: #51ab80; }
+  .quiz-q button.opt.wrong { color: #ffd0cc; background: #4a282b; border-color: #be6965; }
+  .quiz-feedback.good { color: #8fe3bd; }
+  .quiz-feedback.bad { color: #ffaaa5; }
+  .answer { color: #c7f0dc; background: #173c32; }
+  .reveal, .quiz-reset { color: #c1e2ef; background: #1b2b36; border-color: #506a78; }
+  .reveal:hover, .quiz-reset:hover { background: #263b48; }
+  footer { color: #a5b2bd; }
+
+  .principio { display: grid; grid-template-columns: 2.7rem 76px minmax(0,1fr); align-items: center; gap: .9rem; }
+  .principio-illust { display: none; }
+  .principio-image { display: block; width: 76px; height: 76px; object-fit: contain; filter: drop-shadow(0 5px 8px #0005); }
+  #principi > .principio:nth-of-type(-n+4) { --icon-color: #ffd77b; --icon-bg: #40351e; }
+  #principi > .principio:nth-of-type(n+5):nth-of-type(-n+7) { --icon-color: #83dbb6; --icon-bg: #1d3d32; }
+  #principi > .principio:nth-of-type(n+8) { --icon-color: #a9c6ff; --icon-bg: #22344e; }
+  @media (max-width: 560px) {
+    .principio { grid-template-columns: 2.7rem minmax(0,1fr); align-items: start; }
+    .principio-image { grid-column: 1; grid-row: 2; width: 2.7rem; height: 2.7rem; border-radius: 10px; }
+    .principio > div:last-child { grid-column: 2; grid-row: 1 / span 2; }
+  }
+
+  .context-visual { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(190px,.8fr); gap: 1rem; align-items: center; margin: 1.2rem 0 1.5rem; padding: 1rem; border: 1px solid #354959; border-radius: 18px; background: linear-gradient(110deg,#172630,#151d26); }
+  .context-visual img { display: block; width: 100%; max-height: 300px; object-fit: contain; border-radius: 12px; }
+  .context-visual figcaption { display: grid; gap: .4rem; padding: .4rem; color: #bfccd4; font-size: .9rem; line-height: 1.5; }
+  .context-visual figcaption strong { color: #edf3f6; font-size: 1.25rem; line-height: 1.2; }
+  .context-kicker { color: #76d8b8; font-size: .68rem; font-weight: 900; letter-spacing: .1em; }
+  .inline-concept-img { display: block; width: min(100%, 620px); max-height: 245px; margin: .5rem auto 1rem; border-radius: 14px; object-fit: contain; }
+  @media (max-width: 650px) {
+    .context-visual { grid-template-columns: 1fr; }
+    .context-visual img { max-height: 230px; }
+    .context-visual figcaption { padding: .25rem .2rem .4rem; }
+    .inline-concept-img { max-height: 190px; }
+  }
+  .info-art, .factory-art { display: none; }
+  .scarcity-generated { grid-area: art; display: block; width: 100%; max-height: 300px; object-fit: contain; border-radius: 14px; }
+  .company-generated { grid-column: 2; display: block; width: 100%; max-height: 260px; object-fit: contain; border-radius: 14px; }
+  .science-visual .visual-row { display: none; }
+  .river-stage::before { content: none; }
+  .river-stage img { display: block; position: relative; width: 74px; height: 74px; margin: .15rem auto; object-fit: contain; border-radius: 12px; }
+  .river-stage strong { font-size: 1rem; }
+  .river-stage i { font-size: .62rem; }
+  @media (max-width: 760px) {
+    .company-generated { grid-column: auto; grid-row: auto; max-height: 220px; }
+    .river-stage img { width: 82px; height: 82px; }
+  }
+  /* Impaginazione e angoli coerenti */
+  main { max-width: 1080px; padding: clamp(1.25rem, 3vw, 2.5rem) clamp(.9rem, 2vw, 1.4rem) 4.5rem; }
+  section { margin-bottom: clamp(3rem, 6vw, 5rem); }
+  section > h2 { margin-bottom: 1.6rem; padding-bottom: .75rem; border-bottom: 1px solid #2c3b48; }
+  h3 { margin-top: 1.7rem; margin-bottom: .75rem; }
+  .card { border-radius: 20px; padding: clamp(1rem, 2.2vw, 1.45rem); }
+  .card .card { border-radius: 16px; }
+  .overview { border-radius: 24px; padding: clamp(1.2rem, 3vw, 2rem); }
+  .map a { border-radius: 16px; }
+  .visual, .infographic, .context-visual { border-radius: 22px; }
+  .visual-node, .factor-axis, .compare > div { border-radius: 14px; }
+  .flow .step { border-radius: 14px; }
+  .company-label { border-radius: 14px; }
+  .principio { border-radius: 18px; padding: 1.15rem 1.25rem; }
+  .principio .n { border-radius: 12px; }
+  .principio-image, .context-visual img, .inline-concept-img, .scarcity-generated, .company-generated { border-radius: 16px; }
+  .inline-concept-img { margin-top: .85rem; margin-bottom: 1.2rem; }
+  .utility-bar i { border-radius: 999px; }
+  .table-wrap { overflow: auto; border: 1px solid #344250; border-radius: 16px; background: #151d26; }
+  .table-wrap table { margin: 0; border: 0; }
+  th:first-child { border-top-left-radius: 14px; }
+  th:last-child { border-top-right-radius: 14px; }
+  .quiz-intro { border-radius: 20px; }
+  .quiz-q, .written-q { border-radius: 18px; }
+  .quiz-q button.opt { border-radius: 12px; }
+  .quiz-reset, .reveal { border-radius: 12px; }
+  footer { max-width: 1080px; margin: auto; border-top: 1px solid #263643; }
+  @media (max-width: 700px) {
+    main { padding: 1.1rem .85rem 3rem; }
+    section { margin-bottom: 3.2rem; }
+    section > h2 { margin-bottom: 1.2rem; }
+    .card { border-radius: 17px; }
+    .context-visual { border-radius: 18px; }
+    .company-flow { gap: .5rem; }
+  }
+
+  /* Ritaglio visibile anche sulle immagini con fondo opaco */
+  main img {
+    overflow: hidden;
+    border: 1px solid #405768;
+    border-radius: 20px !important;
+    clip-path: inset(0 round 20px);
+    box-shadow: 0 7px 18px #0006;
+  }
+  #principi img.principio-image {
+    border: 2px solid #526879;
+    border-radius: 18px !important;
+    clip-path: inset(0 round 18px);
+    background: #1b2934;
+    filter: none;
+  }
+  .river-stage img {
+    border-radius: 14px !important;
+    clip-path: inset(0 round 14px);
+    border: 1px solid #ffffff70;
+    box-shadow: 0 4px 12px #10203030;
+  }
+  @media (max-width: 560px) {
+    #principi img.principio-image {
+      border-radius: 14px !important;
+      clip-path: inset(0 round 14px);
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📘 GPOI — Principi di Economia</h1>
+  <p>Ripasso visuale · Imprese · Economia · Capitalismo · Modelli economici · 10 Principi</p>
+</header>
+
+<nav>
+  <a href="#economia">Economia</a>
+  <a href="#imprese">Imprese</a>
+  <a href="#capitalismo">Capitalismo</a>
+  <a href="#modelli">Modelli</a>
+  <a href="#principi">10 Principi</a>
+  <a href="#simulazione">Quiz verifica</a>
+</nav>
+
+<main>
+<div class="overview card">
+  <div class="eyebrow">Prima di iniziare · la mappa</div>
+  <h2>Dal bisogno alla scelta</h2>
+  <p>Segui il percorso: parti dalle risorse limitate, scopri come operano le imprese e collega i modelli alle decisioni quotidiane.</p>
+  <div class="map" aria-label="Mappa degli argomenti">
+    <a href="#economia"><span class="map-number">01 / IL PROBLEMA</span><strong>Economia</strong><small>Risorse limitate e scelte</small></a>
+    <a href="#imprese"><span class="map-number">02 / CHI PRODUCE</span><strong>Imprese</strong><small>Risorse → prodotti</small></a>
+    <a href="#capitalismo"><span class="map-number">03 / IL SISTEMA</span><strong>Capitalismo</strong><small>Mercato e proprietà</small></a>
+    <a href="#modelli"><span class="map-number">04 / GLI STRUMENTI</span><strong>Modelli</strong><small>Come leggere la realtà</small></a>
+    <a href="#principi"><span class="map-number">05 / LE REGOLE</span><strong>10 principi</strong><small>Scelte, scambi, economia</small></a>
+  </div>
+</div>
+
+<!-- ==================== ECONOMIA ==================== -->
+<section id="economia">
+  <h2><span class="num">1</span> Che cos'è l'Economia</h2>
+
+  <figure class="infographic scarcity-graphic">
+    <figcaption class="info-heading"><span class="info-kicker">01 · IL PUNTO DI PARTENZA</span><h3>Le risorse non bastano per tutto</h3><p>L’economia studia come scegliamo quando tempo, denaro e materiali sono limitati.</p></figcaption>
+    <svg class="info-art" viewBox="0 0 520 300" role="img" aria-labelledby="scarcity-title scarcity-desc"><title id="scarcity-title">Una scelta tra studio e tempo libero</title><desc id="scarcity-desc">Una persona ha una quantità limitata di gettoni e deve scegliere tra due possibilità. Scegliendone una rinuncia all’altra.</desc><defs><linearGradient id="sunset" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffe0a3"/><stop offset="1" stop-color="#f7b66d"/></linearGradient></defs><circle cx="260" cy="142" r="118" fill="url(#sunset)"/><path d="M0 243 Q95 213 184 243T365 237T520 238V300H0Z" fill="#dcebe5"/><path d="M195 257h130" stroke="#315b6b" stroke-width="9" stroke-linecap="round"/><path d="M260 232v-87" stroke="#315b6b" stroke-width="12" stroke-linecap="round"/><path d="M260 147l-74-31M260 147l74-31" stroke="#315b6b" stroke-width="7" stroke-linecap="round"/><path d="M163 117h62l-10 42h-42zM295 117h62l-10 42h-42z" fill="#fffdf8" stroke="#315b6b" stroke-width="5"/><circle cx="184" cy="136" r="8" fill="#e78332"/><circle cx="205" cy="136" r="8" fill="#e78332"/><circle cx="316" cy="136" r="8" fill="#e78332"/><path d="M340 134l11-14 11 14v19h-22z" fill="#247a69"/><path d="M166 225c2-35 17-52 38-52s37 17 39 52" fill="#4c78a4"/><circle cx="204" cy="162" r="19" fill="#d99b70"/><path d="M190 157q12-22 29-4" fill="none" stroke="#24455b" stroke-width="7"/><path d="M195 225l-12 24m45-24 14 24" stroke="#24455b" stroke-width="9" stroke-linecap="round"/><path d="M75 90h86M359 90h86" stroke="#fffdf8" stroke-width="3" stroke-dasharray="6 8"/><circle cx="92" cy="90" r="7" fill="#e78332"/><circle cx="115" cy="90" r="7" fill="#e78332"/><circle cx="138" cy="90" r="7" fill="#e78332"/><text x="260" y="35" text-anchor="middle" font-size="13" font-weight="800" fill="#315b6b">TEMPO + DENARO = RISORSE SCARSE</text></svg>
+    <img class="scarcity-generated" src="images/principio-01-tradeoff.png" alt="Una studentessa sceglie tra comprare un computer e partire in viaggio: le risorse consentono una sola scelta" loading="lazy" decoding="async">
+    <div class="info-side"><div><b>SCELGO</b><span>Compro un libro per studiare</span></div><div class="info-down">↓</div><div><b>RINUNCIO</b><span>Non uso quei soldi per il cinema</span></div><div class="info-stamp">Questo è il costo opportunità</div></div>
+  </figure>
+  <div class="def">
+    <strong>Economia</strong> — dal greco <em>oikonomia</em>: "amministrazione delle cose domestiche e della famiglia".
+    Studia come individui e società gestiscono le proprie <strong>risorse limitate</strong>.
+  </div>
+
+  <div class="card">
+    <p>Le famiglie e le società devono prendere decisioni:</p>
+    <ul class="tight">
+      <li>Chi lavora?</li>
+      <li>Quali e quanti beni produrre?</li>
+      <li>Quali risorse usare nella produzione? (cibo, luce, gas)</li>
+      <li>A quale prezzo vendere i beni?</li>
+    </ul>
+    <p style="margin-top:.7rem">Queste decisioni avvengono in presenza di <strong style="color:var(--red)">SCARSITÀ</strong>: le risorse sono <em>limitate</em>. Se fossero illimitate, non ci sarebbero problemi.</p>
+    <div class="flow" style="margin-top:.8rem">
+      <div class="step"><div class="t">RISORSE LIMITATE</div><div class="s">carburante, acqua</div></div>
+      <div class="step"><div class="t">RISORSE ABBONDANTI</div><div class="s">l’aria è spesso disponibile, ma acqua e risorse naturali possono essere scarse</div></div>
+    </div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <span class="pill pill-blue">Micro economia</span>
+      <p>Studia le scelte dei <strong>singoli agenti economici</strong> e i loro comportamenti nel mercato: famiglie, imprese, Stato.</p>
+      <div class="eg"><b>E.g.</b> come un'impresa decide il prezzo delle scarpe</div>
+    </div>
+    <div class="card">
+      <span class="pill pill-purple">Macro economia</span>
+      <p>Studia l'economia <strong>nel suo insieme</strong> e le relazioni tra i suoi fenomeni.</p>
+      <div class="eg"><b>E.g.</b> andamento dei prezzi in tutto il paese · PIL, inflazione, disoccupazione<br>
+      <b>PIL pro capite</b> = PIL / popolazione</div>
+    </div>
+  </div>
+
+  <figure class="context-visual"><img src="images/micro-macro.jpg" alt="A sinistra un negoziante valuta il prezzo di una scarpa; a destra una città rappresenta l’economia nel suo insieme" loading="lazy" decoding="async"><figcaption><span class="context-kicker">DUE SCALE DI ANALISI</span><strong>Micro ↔ macro</strong><span>Una singola impresa e le sue decisioni; poi l’intero paese, con produzione, prezzi e occupazione.</span></figcaption></figure>
+  <div class="card">
+    <span class="pill pill-orange">Esempio: lo Stato come agente economico (IVA)</span>
+    <div class="flow">
+      <div class="step"><div class="t">Bob</div><div class="s">paga €122</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="t">Alice</div><div class="s">prezzo senza IVA: €100</div></div>
+      <div class="arrow">+</div>
+      <div class="step"><div class="t">Stato</div><div class="s">incassa €22 di IVA</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== IMPRESE ==================== -->
+<section id="imprese">
+  <h2><span class="num">2</span> Le Imprese</h2>
+
+  <figure class="infographic company-graphic"><figcaption class="info-heading"><span class="info-kicker">02 · DENTRO L’IMPRESA</span><h3>Da risorse a prodotti</h3><p>Il ciclo aziendale trasforma il capitale in beni e servizi che possono essere venduti.</p></figcaption><div class="company-flow"><div class="company-label label-in"><b>IN ENTRATA</b><span>Finanziamento<br>↓<br>Investimento</span></div><svg class="factory-art" viewBox="0 0 600 250" role="img" aria-label="Una fabbrica trasforma lavoro, materie prime e macchinari in prodotti"><path d="M20 205h560" stroke="#315b6b" stroke-width="8" stroke-linecap="round"/><path d="M130 205V98l105 58V98l105 58V80h145v125z" fill="#f5c173" stroke="#315b6b" stroke-width="7" stroke-linejoin="round"/><path d="M380 80V27h43v53" fill="#e58b53" stroke="#315b6b" stroke-width="7"/><path d="M390 19q-15-16 0-25m16 27q-12-13 2-23" fill="none" stroke="#9aabb1" stroke-width="5" stroke-linecap="round"/><rect x="165" y="174" width="52" height="31" rx="4" fill="#fffdf8" stroke="#315b6b" stroke-width="5"/><rect x="245" y="174" width="52" height="31" rx="4" fill="#fffdf8" stroke="#315b6b" stroke-width="5"/><rect x="355" y="123" width="37" height="34" rx="4" fill="#fffdf8" stroke="#315b6b" stroke-width="5"/><rect x="416" y="123" width="37" height="34" rx="4" fill="#fffdf8" stroke="#315b6b" stroke-width="5"/><path d="M25 72h70m-15-15 15 15-15 15M505 72h70m-15-15 15 15-15 15" fill="none" stroke="#187b69" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="56" cy="125" r="20" fill="#d9a07b"/><path d="M31 185q3-45 25-45t26 45" fill="#5088a6"/><path d="M75 155l40-25" stroke="#315b6b" stroke-width="8" stroke-linecap="round"/><path d="M495 167h36v38h-36z" fill="#e78536" stroke="#315b6b" stroke-width="5"/><path d="M495 167l18-16 18 16" fill="#f7c76e" stroke="#315b6b" stroke-width="5" stroke-linejoin="round"/></svg><img class="company-generated" src="images/ciclo-impresa.jpg" alt="Denaro, materiali e lavoro entrano in fabbrica; il prodotto finito esce verso il cliente" loading="lazy" decoding="async"><div class="company-label label-out"><b>IN USCITA</b><span>Produzione<br>↓<br>Vendita</span></div></div><div class="company-legend"><span><i class="legend-dot dot-blue"></i> Lavoro</span><span><i class="legend-dot dot-orange"></i> Capitale e materiali</span><span><i class="legend-dot dot-green"></i> Beni / servizi</span></div></figure>
+  <h3>Tipi di aziende</h3>
+  <div class="grid grid-3">
+    <div class="card">
+      <span class="pill pill-blue">🏭 Industriale</span>
+      <p>Produce <strong>cose</strong>.</p>
+    </div>
+    <div class="card">
+      <span class="pill pill-green">🛒 Commerciale</span>
+      <p>Compra e rivende <strong>senza trasformazione</strong>.</p>
+      <div class="eg"><b>E.g.</b> supermercato</div>
+    </div>
+    <div class="card">
+      <span class="pill pill-orange">💼 Servizi</span>
+      <p>Offre <strong>servizi</strong>.</p>
+      <div class="eg"><b>E.g.</b> Steam, Anthropic</div>
+    </div>
+  </div>
+
+  <h3>Componenti fondamentali</h3>
+  <div class="grid grid-2">
+    <div class="card">
+      <span class="pill pill-green">💰 Capitale Monetario</span>
+      <p>I <strong>soldi</strong> necessari al funzionamento.</p>
+    </div>
+    <div class="card">
+      <span class="pill pill-blue">⚙️ Fattori Produttivi</span>
+      <p>Risorse <strong>materiali o immateriali</strong> necessarie all'azienda.</p>
+      <ul class="tight" style="margin-top:.5rem">
+        <li><strong>Materiali:</strong> impianti, macchinari, materie prime, mano d'opera</li>
+        <li><strong>Immateriali:</strong> marchi, brevetti</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Gestione aziendale — il ciclo</h3>
+  <div class="card">
+    <div class="flow">
+      <div class="step"><div class="t">💰 Finanziamento</div><div class="s">Acquisizione capitale monetario</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="t">📥 Investimento</div><div class="s">Acquisizione fattori produttivi (impiego)</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="t">🏭 Produzione</div><div class="s">Produco/trasformo prodotti o servizi</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="t">💸 Vendita</div><div class="s">Cessione dei prodotti finiti</div></div>
+    </div>
+    <p class="muted" style="font-size:.85rem">Il capitale monetario può essere <strong>capitale proprio</strong> oppure un <strong>prestito bancario</strong>.</p>
+  </div>
+
+  <h3>Fattori produttivi — due classificazioni</h3>
+  <div class="visual"><div class="visual-title">Due domande diverse, due classificazioni</div><div class="factor-map"><div class="factor-axis"><b>DI CHE TIPO È?</b><span>Materiale → macchinario, materia prima</span><span>Immateriale → marchio, brevetto</span></div><div class="factor-axis"><b>COME SI USA NEL TEMPO?</b><span>Di esercizio → si consuma nell’uso</span><span>Strutturale → dura e si usa gradualmente</span></div></div><p class="visual-note">Un fattore può essere materiale e strutturale allo stesso tempo: per esempio, un macchinario.</p></div>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Di esercizio</th><th>Strutturali</th></tr>
+    <tr>
+      <td><strong>Uso</strong></td>
+      <td>Usati <strong>totalmente</strong> in una sola volta</td>
+      <td>Usati <strong>gradualmente</strong> per settimane/mesi/anni</td>
+    </tr>
+    <tr>
+      <td><strong>Esempi</strong></td>
+      <td>Materiali, materie prime, servizi, lavoro del personale, mano d'opera</td>
+      <td>Uffici, reparti di lavorazione, magazzini, impianti, macchinari, arredi, autoveicoli, PC</td>
+    </tr>
+  </table></div>
+
+  <div class="def">
+    <strong>Ammortamento</strong> — il valore dei fattori produttivi strutturali viene "spalmato" negli anni.
+    <div class="eg"><b>E.g.</b> PC da 1000€ usato per 5 anni → quota di ammortamento di 200€ all’anno, ipotizzando valore residuo nullo</div>
+  </div>
+
+  <p class="visual-note"><strong>Fornitori:</strong> l’impresa acquista o noleggia i fattori produttivi; l’acquisto trasferisce la proprietà, mentre il noleggio concede il diritto d’uso. L’impresa li impiega o li trasforma nei prodotti e servizi.</p>
+</section>
+
+<!-- ==================== CAPITALISMO ==================== -->
+<section id="capitalismo">
+  <h2><span class="num">3</span> Il Capitalismo</h2>
+  <div class="card">
+    <p>Sistema economico basato su 4 pilastri:</p>
+    <div class="grid grid-2" style="margin-top:1rem">
+      <div class="card" style="margin:0">
+        <span class="pill pill-blue">🏠 Proprietà privata</span>
+        <p style="font-size:.9rem">Dei <strong>mezzi di produzione</strong> (fabbriche, macchinari, capitale).
+        <span class="muted">Il marxismo non ha mai provato ad abolire la proprietà privata in senso stretto, ma quella dei mezzi di produzione.</span></p>
+      </div>
+      <div class="card" style="margin:0">
+        <span class="pill pill-green">⚖️ Libero mercato</span>
+        <p style="font-size:.9rem">Prezzi e quantità si formano dall'incontro tra <strong>domanda e offerta</strong>.</p>
+      </div>
+      <div class="card" style="margin:0">
+        <span class="pill pill-orange">📈 Profitto + concorrenza</span>
+        <p style="font-size:.9rem">Ricerca del profitto da parte delle imprese e concorrenza tra loro.
+        <span class="muted">Nel modello — nella realtà non sempre: ospedali, scuole, associazioni.</span></p>
+      </div>
+      <div class="card" style="margin:0">
+        <span class="pill pill-purple">⏰ Lavoro salariato</span>
+        <p style="font-size:.9rem">Chi non possiede capitale vende il proprio lavoro in cambio di uno stipendio (<em>tempo = denaro</em>).</p>
+      </div>
+    </div>
+    <figure class="context-visual"><img src="images/pilastri-capitalismo.jpg" alt="Fabbrica privata, scambio al mercato, crescita del profitto e lavoro salariato" loading="lazy" decoding="async"><figcaption><span class="context-kicker">UN COLPO D’OCCHIO</span><strong>I quattro pilastri</strong><span>Proprietà privata · mercato · profitto e concorrenza · lavoro salariato. I riquadri sotto spiegano ogni elemento.</span></figcaption></figure>
+    <p class="muted" style="font-size:.85rem;margin-top:.8rem">Il capitalismo è nato <strong>prima</strong> del modello marginalista: gli economisti classici (Smith, Ricardo) lo avevano descritto, e Marx lo aveva criticato partendo dalla teoria del valore-lavoro.</p>
+  </div>
+
+  <h3>Il Modello Marginalista</h3>
+  <div class="visual"><div class="visual-title">Utilità marginale: ogni pizza aggiunge meno soddisfazione</div><img class="inline-concept-img" src="images/utilita-marginale-pizza.jpg" alt="Una persona passa dalla fame alla sazietà mentre ogni fetta aggiunge meno soddisfazione" loading="lazy" decoding="async"><div class="utility-chart" role="img" aria-label="La soddisfazione aggiuntiva diminuisce con ogni pizza: alta per la prima, media per la seconda, bassa per la terza"><div class="utility-bar"><span>1ª pizza · tanta fame</span><i style="--bar:92%"></i></div><div class="utility-bar"><span>2ª pizza · meno fame</span><i style="--bar:58%"></i></div><div class="utility-bar"><span>3ª pizza · quasi sazio</span><i style="--bar:27%"></i></div></div><p class="visual-note">Le barre rappresentano l’utilità aggiuntiva di ogni unità: non il valore totale di tutte le pizze.</p></div>
+  <div class="card">
+    <p class="muted" style="font-size:.85rem">Associato a <strong>W.S. Jevons, C. Menger e L. Walras</strong> — seconda metà dell'Ottocento (<span style="font-family: 'Times New Roman', Times, serif;">II</span> Rivoluzione Industriale). Il modello offre una chiave di lettura delle economie di mercato.</p>
+    <div class="grid grid-3" style="margin-top:.8rem">
+      <div class="card" style="margin:0">
+        <span class="pill pill-green">Valore soggettivo</span>
+        <p style="font-size:.88rem">Il valore di un bene dipende dall'<strong>importanza che gli attribuisce chi lo sceglie</strong>.</p>
+      </div>
+      <div class="card" style="margin:0">
+        <span class="pill pill-blue">Individui razionali</span>
+        <p style="font-size:.88rem">Fanno scelte assennate, date le <strong>informazioni e risorse disponibili</strong>.</p>
+      </div>
+      <div class="card" style="margin:0">
+        <span class="pill pill-orange">Decisioni "al margine"</span>
+        <p style="font-size:.88rem">Si confronta il <strong>vantaggio di una piccola scelta aggiuntiva</strong> con il suo costo.</p>
+      </div>
+    </div>
+    <div class="def" style="margin-top:1rem">
+      <strong>Utilità marginale</strong> — la soddisfazione ottenuta da un'unità aggiuntiva di un bene è <strong>spesso decrescente</strong>: ogni unità in più dà meno soddisfazione della precedente.
+      <div class="eg"><b>E.g.</b> Se hai fame paghi tanto una pizza; la seconda e la terza le compreresti sempre a meno.</div>
+    </div>
+    <div class="def" style="border-color:var(--green)">
+      <strong style="color:var(--green)">RICAVO MARGINALE − COSTO MARGINALE = GUADAGNO AGGIUNTIVO</strong><br>
+      Quando ricavo marginale e costo marginale sono <strong>uguali</strong> → <span style="color:var(--purple)"><strong>punto ottimale</strong></span>.
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MODELLI ==================== -->
+<section id="modelli">
+  <h2><span class="num">4</span> I Modelli Economici</h2>
+
+  <div class="visual science-visual"><div class="visual-title">Come lavora un modello scientifico</div><img class="inline-concept-img" src="images/metodo-scientifico.jpg" alt="Osservare un mercato, formulare un’ipotesi, confrontarla con dati e correggere il modello" loading="lazy" decoding="async"><div class="visual-row"><div class="visual-node"><strong>Osserva</strong><span>Un fenomeno economico</span></div><div class="visual-arrow" aria-hidden="true">→</div><div class="visual-node"><strong>Formula ipotesi</strong><span>Costruisce un modello semplificato</span></div><div class="visual-arrow" aria-hidden="true">→</div><div class="visual-node"><strong>Verifica</strong><span>Con dati ed esperimenti, quando possibile</span></div><div class="visual-arrow" aria-hidden="true">↺</div><div class="visual-node"><strong>Rivede</strong><span>Previsioni utili ma incerte</span></div></div></div>
+  <div class="visual"><div class="visual-title">Non confonderli</div><img class="inline-concept-img" src="images/modello-sistema.jpg" alt="Una mappa semplificata in primo piano rappresenta un modello; il paesaggio reale dietro rappresenta il sistema" loading="lazy" decoding="async"><div class="compare"><div><strong>Modello = mappa 🗺️</strong><p>Una rappresentazione semplificata per capire un fenomeno.</p></div><div><strong>Sistema = territorio 🌍</strong><p>Il modo concreto in cui l'economia è organizzata.</p></div></div></div>
+  <div class="grid grid-2">
+    <div class="card">
+      <span class="pill pill-blue">Modello economico</span>
+      <p style="font-size:.9rem">Rappresentazione <strong>semplificata</strong> della realtà: un insieme di ipotesi e relazioni (equazioni, funzioni, algoritmi) per descrivere e spiegare un fenomeno — e.g. come si formano prezzi e quantità. Ogni modello mette a fuoco alcuni aspetti e ne lascia fuori altri.</p>
+      <div class="eg"><b>E.g.</b> modello marginalista</div>
+    </div>
+    <div class="card">
+      <span class="pill pill-purple">Sistema economico</span>
+      <p style="font-size:.9rem">Il modo <strong>concreto</strong> in cui una società organizza produzione, distribuzione e consumo di beni e servizi. Comprende regole, istituzioni e rapporti reali tra gli agenti.</p>
+      <div class="eg"><b>E.g.</b> capitalismo, economia pianificata</div>
+    </div>
+  </div>
+
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Economia di mercato</th><th>Economia pianificata</th></tr>
+    <tr>
+      <td><strong>Chi decide?</strong></td>
+      <td>Le scelte di <strong>famiglie e imprese</strong> e l'incontro tra domanda e offerta</td>
+      <td>Un'<strong>autorità centrale</strong> (lo Stato)</td>
+    </tr>
+    <tr>
+      <td><strong>Esempi</strong></td>
+      <td>Economie moderne occidentali</td>
+      <td>Nord Corea · Cina fino al '78 · URSS fino al '91</td>
+    </tr>
+  </table></div>
+  <figure class="context-visual"><img src="images/mercato-pianificata.jpg" alt="Confronto tra scambi decentrati in un mercato e distribuzione coordinata da un’autorità centrale" loading="lazy" decoding="async"><figcaption><span class="context-kicker">CHI PRENDE LE DECISIONI?</span><strong>Mercato o pianificazione</strong><span>Nel mercato decidono famiglie e imprese attraverso gli scambi; nell’economia pianificata coordina un’autorità centrale.</span></figcaption></figure>
+
+  <div class="card">
+    <span class="pill pill-red">Critiche al marginalismo — quando le previsioni sono incerte</span>
+    <ul class="tight">
+      <li>I mercati reali <strong>non sono di concorrenza perfetta</strong>: monopoli, lock-in</li>
+      <li><strong>Informazioni di mercato incomplete</strong></li>
+      <li>Le persone <strong>non sono sempre razionali</strong>: abitudini ed errori cognitivi (economia comportamentale)</li>
+    </ul>
+    <p class="muted" style="font-size:.85rem;margin-top:.5rem">→ Per questo gli economisti studiano approcci alternativi e quando sia utile l'intervento dello Stato:</p>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="year">fine '700</div>
+      <div class="name">Classico</div>
+      <div class="muted" style="font-size:.88rem">Il valore di un bene dipende dal <strong>costo di produzione</strong>.</div>
+    </div>
+    <div class="tl-item">
+      <div class="year">1867</div>
+      <div class="name">Marxista</div>
+      <div class="muted" style="font-size:.88rem">Il profitto nasce dal <strong>plusvalore</strong> sottratto ai lavoratori; propone la proprietà collettiva dei mezzi di produzione.</div>
+    </div>
+    <div class="tl-item">
+      <div class="year">1936</div>
+      <div class="name">Keynesiano</div>
+      <div class="muted" style="font-size:.88rem">Lo <strong>Stato</strong> deve intervenire con la <strong>spesa pubblica</strong> per sostenere la domanda.</div>
+    </div>
+    <div class="tl-item">
+      <div class="year">'60 – '70</div>
+      <div class="name">Monetarista</div>
+      <div class="muted" style="font-size:.88rem">Conta soprattutto la <strong>quantità di moneta</strong> (per evitare l'inflazione); poco intervento dello Stato.</div>
+    </div>
+    <div class="tl-item">
+      <div class="year">fine '70</div>
+      <div class="name">Economia comportamentale</div>
+      <div class="muted" style="font-size:.88rem">Le persone non sono sempre razionali: <strong>abitudini ed errori cognitivi</strong> influenzano le scelte.</div>
+    </div>
+  </div>
+
+  <h3>L'economia è una scienza?</h3>
+  <div class="card">
+    <p class="muted" style="font-size:.88rem"><strong>Scienza</strong>: disciplina che studia un fenomeno, lo osserva, ipotizza un comportamento e lo verifica. L'economia è una disciplina <strong>STEM</strong>: usa osservazione, ipotesi, ragionamento e verifica.</p>
+    <p style="font-size:.9rem;margin-top:.6rem">Gli economisti analizzano:</p>
+    <ul class="tight" style="font-size:.9rem">
+      <li>le <strong>decisioni individuali</strong>: lavoro, consumo, risparmio</li>
+      <li>le <strong>interazioni tra individui</strong>: nei mercati e attraverso i prezzi</li>
+      <li>le <strong>forze e tendenze</strong> che influenzano l'economia</li>
+    </ul>
+    <p class="muted" style="font-size:.85rem;margin-top:.4rem">Le economie moderne si basano sulle decisioni combinate di moltissime persone e imprese; i modelli aiutano a studiare come queste decisioni si collegano.</p>
+    <div class="verdict" style="margin-top:.8rem">
+      <div class="col si">
+        <h4 style="color:var(--green)">SÌ ✅</h4>
+        <ul class="tight" style="font-size:.88rem">
+          <li>Si fanno previsioni</li>
+          <li>È possibile fare esperimenti</li>
+          <li>Resta una materia <strong>STEM</strong></li>
+        </ul>
+      </div>
+      <div class="col no">
+        <h4 style="color:var(--red)">MA… ⚠️</h4>
+        <ul class="tight" style="font-size:.88rem">
+          <li>Le previsioni sono <strong>incerte</strong></li>
+          <li>Gli esperimenti sono <strong>difficili</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 10 PRINCIPI ==================== -->
+<section id="principi">
+  <h2><span class="num">5</span> I 10 Principi dell'Economia</h2>
+
+  <figure class="infographic principles-graphic"><figcaption class="info-heading"><span class="info-kicker">UNA MAPPA PER RICORDARE</span><h3>Tre scale, dieci principi</h3><p>Parti dalle decisioni individuali, passa agli scambi e arriva all’economia nel suo insieme.</p></figcaption><div class="principle-river"><div class="river-stage stage-one"><b>01—04</b><img src="images/principio-01-tradeoff.png" alt="" loading="lazy" decoding="async"><strong>La persona</strong><span>Scelte e incentivi</span><i>trade-off · costo opportunità · margine</i></div><div class="river-arrow">➜</div><div class="river-stage stage-two"><b>05—07</b><img src="images/principio-05-commercio.png" alt="" loading="lazy" decoding="async"><strong>Il mercato</strong><span>Scambi e regole</span><i>commercio · prezzi · intervento pubblico</i></div><div class="river-arrow">➜</div><div class="river-stage stage-three"><b>08—10</b><img src="images/principio-08-produttivita.png" alt="" loading="lazy" decoding="async"><strong>Il sistema</strong><span>Risultati collettivi</span><i>produttività · inflazione · occupazione</i></div></div><div class="river-baseline"><span>DECISIONI</span><i></i><span>INTERAZIONI</span><i></i><span>ECONOMIA</span></div></figure>
+  <div class="principio">
+    <div class="n">1</div>
+    <svg class="principio-illust" viewBox="0 0 100 80" role="img" aria-label="Una scelta tra due alternative"><path d="M50 17v44M50 27L22 43m28-16 28 16"/><path d="M12 44h20l-4 12H16zM68 44h20l-4 12H72z"/><path d="M36 67h28M50 61v6"/><circle cx="50" cy="13" r="5"/></svg>
+    <img class="principio-image" src="images/principio-01-tradeoff.png" alt="Studentessa valuta due alternative con risorse limitate" loading="lazy" decoding="async">
+    <div>
+      <h4>Gli individui affrontano dei trade-off</h4>
+      <p>Tempo, denaro e risorse hanno usi alternativi: non possiamo scegliere tutto insieme. <strong>Esempio:</strong> con 800€ una studentessa può comprare un portatile oppure pagare un corso; scegliendone uno rinuncia all’altro. Il trade-off è la rinuncia complessiva che accompagna la scelta.</p>
+    </div>
+  </div>
+  <div class="principio">
+    <div class="n">2</div>
+    <svg class="principio-illust" viewBox="0 0 100 80" role="img" aria-label="Un percorso scelto e un’alternativa lasciata"><path d="M13 63h22V43h22V23h29"/><path d="M75 15l11 8-11 8"/><path d="M13 63V42h22"/><circle cx="13" cy="63" r="5"/><circle cx="86" cy="23" r="5"/><path d="M35 59l6 8m14-28 6 8"/></svg>
+    <img class="principio-image" src="images/principio-02-costo-opportunita.png" alt="Una scelta lascia indietro la migliore alternativa" loading="lazy" decoding="async">
+    <div>
+      <h4>Il costo di qualcosa è ciò a cui si rinuncia per ottenerla</h4>
+      <p>Il <strong>costo opportunità</strong> è il valore della migliore alternativa a cui rinunci, non la somma di tutte le alternative scartate. <strong>Esempio:</strong> se scegli il corso invece del portatile e il portatile era la tua seconda scelta, il suo valore è il costo opportunità del corso.</p>
+    </div>
+  </div>
+  <div class="principio">
+    <div class="n">3</div>
+    <svg class="principio-illust" viewBox="0 0 100 80" role="img" aria-label="Confronto tra il costo e il beneficio di un’unità aggiuntiva"><path d="M16 66V14m0 52h72"/><rect x="28" y="46" width="12" height="20" rx="3"/><rect x="48" y="34" width="12" height="32" rx="3"/><rect x="68" y="24" width="12" height="42" rx="3"/><path d="M25 29h24m-7-7 7 7-7 7"/></svg>
+    <img class="principio-image" src="images/principio-03-margine.png" alt="Un’impresa confronta costo e ricavo della prossima unità" loading="lazy" decoding="async">
+    <div>
+      <h4>Le persone razionali pensano "al margine"</h4>
+      <p>“Al margine” significa confrontare il beneficio e il costo di <strong>un’unità in più</strong>, senza rifare ogni volta tutta la decisione. <strong>Esempio:</strong> un’impresa produce un pezzo aggiuntivo se il ricavo che genera supera il costo aggiuntivo per realizzarlo; si ferma quando il costo marginale supera il ricavo marginale.</p>
+    </div>
+  </div>
+  <div class="principio">
+    <div class="n">4</div>
+    <svg class="principio-illust" viewBox="0 0 100 80" role="img" aria-label="Un premio come incentivo a raggiungere un obiettivo"><path d="M31 14h38v24a19 19 0 0 1-38 0z"/><path d="M31 21H17v10a15 15 0 0 0 16 15m36-25h14v10a15 15 0 0 1-16 15M50 57v11m-17 0h34"/><path d="m50 22 4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/></svg>
+    <img class="principio-image" src="images/principio-04-incentivi.png" alt="Un premio incentiva il raggiungimento di un obiettivo" loading="lazy" decoding="async">
+    <div>
+      <h4>Le persone rispondono agli incentivi</h4>
+      <p>Un <strong>incentivo</strong> cambia i vantaggi o i costi percepiti e può modificare le decisioni. <strong>Esempio:</strong> un bonus per consegne puntuali può spingere un corriere a riorganizzare il lavoro; una multa per parcheggio vietato aumenta il costo di quella scelta. La risposta dipende dalle persone e dal contesto.</p>
+    </div>
+  </div>
+  <div class="principio">
+    <div class="n">5</div>
+    <svg class="principio-illust" viewBox="0 0 100 80" role="img" aria-label="Scambio reciproco di beni tra due persone"><path d="M12 27h37m-9-9 9 9-9 9M88 53H51m9-9-9 9 9 9"/><path d="M18 43h19v20H18zM63 17h19v20H63z"/><path d="M22 43v-7h11v7m34-6v-7h11v7"/></svg>
+    <img class="principio-image" src="images/principio-05-commercio.png" alt="Produttori si specializzano e scambiano i propri prodotti" loading="lazy" decoding="async">
+    <div>
+      <h4>Il commercio migliora il benessere di tutti</h4>
+      <p>Con la <strong>specializzazione</strong>, ciascuno concentra tempo e competenze su ciò che sa fare relativamente meglio, poi scambia il risultato. <strong>Esempio:</strong> una panetteria compra farina da un molino e vende pane ai clienti: lo scambio permette a ciascuno di concentrarsi sulla propria attività. Entrambe le parti possono guadagnarci se lo scambio è volontario e vantaggioso per loro.</p>
+    </div>
+  </div>
+  <div class="principio">
+    <div class="n">6</div>
+    <svg class="principio-illust" viewBox="0 0 100 80" role="img" aria-label="Domanda e offerta si incontrano nel prezzo"><path d="M15 65V12m0 53h72"/><path d="m25 20 17 13 14 10 23 15M25 58l17-13 14-10 23-14"/><circle cx="56" cy="37" r="5"/><path d="M56 42v15"/></svg>
+    <img class="principio-image" src="images/principio-06-mercato.png" alt="Venditori e compratori coordinano gli scambi nel mercato" loading="lazy" decoding="async">
+    <div>
+      <h4>Il mercato è un buon modo per organizzare l'attività economica</h4>
+      <p>I prezzi trasmettono informazioni su scarsità e preferenze e aiutano a coordinare le decisioni di famiglie e imprese. <strong>Esempio:</strong> se aumenta la domanda di un prodotto e l’offerta non cambia, il prezzo può salire; quel segnale può spingere le imprese a produrne di più e alcuni clienti a comprarne meno. Il coordinamento può essere imperfetto quando esistono monopoli o esternalità.</p>
+    </div>
+  </div>
+  <div class="principio">
+    <div class="n">7</div>
+    <svg class="principio-illust" viewBox="0 0 100 80" role="img" aria-label="Un’istituzione pubblica stabilisce regole comuni"><path d="m12 28 38-17 38 17zM18 66h64M13 72h74"/><path d="M23 32v30m18-30v30m18-30v30m18-30v30"/><path d="m40 49 7 7 14-16"/></svg>
+    <img class="principio-image" src="images/principio-07-intervento.png" alt="Regole pubbliche proteggono comunità e ambiente" loading="lazy" decoding="async">
+    <div>
+      <h4>I governi talvolta possono migliorare i risultati del mercato</h4>
+      <p>Lo Stato può intervenire quando il mercato produce esiti inefficienti o ingiusti, per esempio con norme contro i monopoli o regole ambientali. <strong>Esempio:</strong> un limite alle emissioni obbliga un’impresa a considerare parte dei danni causati dall’inquinamento. Anche l’intervento ha costi e può avere effetti imprevisti: va valutato rispetto al problema che vuole risolvere.</p>
+    </div>
+  </div>
+  <div class="principio">
+    <div class="n">8</div>
+    <svg class="principio-illust" viewBox="0 0 100 80" role="img" aria-label="Produttività: più risultati con gli stessi fattori"><path d="M12 66V14m0 52h76"/><path d="m23 55 17-16 12 8 25-27"/><path d="M65 20h12v12"/><path d="M26 66V55m18 11V47m18 19V39m18 27V27"/></svg>
+    <img class="principio-image" src="images/principio-08-produttivita.png" alt="Macchinari e competenze aumentano la produzione per ora" loading="lazy" decoding="async">
+    <div>
+      <h4>Il tenore di vita dipende dalla capacità di produrre beni e servizi</h4>
+      <p>La <strong>produttività</strong> misura quanto si produce con le risorse impiegate; più produttività può sostenere redditi e consumi più alti. Il <strong>PIL pro capite</strong> (PIL ÷ popolazione) è un indicatore medio utile, ma non mostra come il reddito è distribuito né misura da solo salute, tempo libero o qualità della vita. <strong>Esempio:</strong> macchinari migliori possono far produrre più pezzi per ora di lavoro.</p>
+    </div>
+  </div>
+  <div class="principio">
+    <div class="n">9</div>
+    <svg class="principio-illust" viewBox="0 0 100 80" role="img" aria-label="Il potere d’acquisto scende quando i prezzi salgono"><circle cx="28" cy="47" r="14"/><path d="M24 42h8m-8 6h8m-4-12v22"/><circle cx="62" cy="54" r="10"/><path d="M59 51h6m-3-4v14"/><path d="M46 31 73 16m-11 0h11v11"/><path d="M73 43v25"/></svg>
+    <img class="principio-image" src="images/principio-09-inflazione.png" alt="Più denaro insegue gli stessi beni e riduce il potere d’acquisto" loading="lazy" decoding="async">
+    <div>
+      <h4>I prezzi aumentano quando il governo stampa troppo denaro (inflazione)</h4>
+      <p>Se la quantità di moneta cresce molto più della produzione disponibile, la maggiore spesa può spingere i prezzi verso l’alto e ridurre il <strong>potere d’acquisto</strong>. <strong>Esempio:</strong> se molti compratori hanno più denaro ma il numero di beni resta fermo, i venditori possono alzare i prezzi. Il legame dipende anche da produzione, credito e aspettative: “più moneta = più inflazione” è una sintesi, non una spiegazione completa di ogni caso.</p>
+    </div>
+  </div>
+  <div class="principio">
+    <div class="n">10</div>
+    <svg class="principio-illust" viewBox="0 0 100 80" role="img" aria-label="Nel breve periodo prezzi e occupazione possono muoversi in direzioni diverse"><path d="M13 66V13m0 53h75"/><path d="m23 25 16 12 14 9 27 11M23 58l16-9 14-12 27-17"/><circle cx="53" cy="41" r="5"/><path d="M73 14h10v10"/></svg>
+    <img class="principio-image" src="images/principio-10-tradeoff-breve-periodo.png" alt="Prezzi e occupazione possono muoversi in direzioni diverse nel breve periodo" loading="lazy" decoding="async">
+    <div>
+      <h4>Trade-off di breve termine tra inflazione e disoccupazione</h4>
+      <p>Nel <strong>breve periodo</strong> salari e prezzi possono aggiustarsi lentamente. Se la domanda cala, le imprese vendono meno e possono ridurre produzione e assunzioni; la pressione sui prezzi può diminuire mentre la disoccupazione sale. Stimolare la domanda può sostenere l’occupazione ma anche aumentare la pressione sui prezzi. È un possibile trade-off di breve periodo, non una regola automatica o permanente.</p>
+    </div>
+  </div>
+</section>
+
+<section id="simulazione">
+  <h2><span class="num">!</span> Simulazione di verifica · livello 5ª</h2>
+  <div class="quiz-intro card"><div><span class="pill pill-orange">10 quesiti · casi applicativi</span><p>Leggi i dati, applica i concetti e scegli la conclusione più precisa. Ogni risposta vale 1 punto; dopo aver risposto vedrai la spiegazione.</p></div><div class="quiz-score" aria-live="polite"><strong id="score">0</strong><span>/ 10 punti</span><small id="progress">0 risposte date</small></div></div>
+  <div class="card quiz-q"><span class="question-tag">01 · Costo opportunità</span><p>Giulia può fare un turno da 45€, studiare o andare al cinema. Sceglie di studiare; il turno era la migliore alternativa. Qual è il costo opportunità?</p><button class="opt" data-c data-expl="È il valore della migliore alternativa abbandonata: qui il turno da 45€, non la somma di tutte le alternative.">I 45€ del turno a cui rinuncia</button><button class="opt">La somma del turno e del biglietto del cinema</button><button class="opt">Zero, perché studiare non costa denaro</button></div>
+  <div class="card quiz-q"><span class="question-tag">02 · Fattori produttivi</span><p>Una tipografia compra una macchina da usare per otto anni e paga un brevetto per usarne la tecnologia. Quale classificazione è corretta?</p><button class="opt">La macchina è di esercizio; il brevetto è materiale</button><button class="opt" data-c data-expl="Sono due assi diversi: materiale/immateriale descrive la natura, strutturale/di esercizio l’uso nel tempo. La macchina è materiale e strutturale; il brevetto immateriale e può essere strutturale se usato per più anni.">Macchina: materiale e strutturale; brevetto: immateriale e potenzialmente strutturale</button><button class="opt">Entrambi sono di esercizio perché vengono pagati all’acquisto</button></div>
+  <div class="card quiz-q"><span class="question-tag">03 · Ammortamento</span><p>Un’attrezzatura costa 2.400€, sarà usata 5 anni e avrà valore residuo di 400€. Con ripartizione lineare, qual è la quota annua?</p><button class="opt">480€</button><button class="opt" data-c data-expl="Valore ammortizzabile = 2.400 − 400 = 2.000€. Quota annua = 2.000 ÷ 5 = 400€.">400€</button><button class="opt">2.000€</button></div>
+  <div class="card quiz-q"><span class="question-tag">04 · Micro o macro?</span><p>Un’impresa valuta l’effetto del prezzo dell’energia sulla propria produzione; il ministero misura PIL e disoccupazione nazionali. Qual è l’abbinamento?</p><button class="opt" data-c data-expl="La scelta della singola impresa è microeconomica. PIL e disoccupazione aggregati descrivono la macroeconomia.">Decisione dell’impresa: micro; PIL e disoccupazione: macro</button><button class="opt">Entrambe macro perché riguardano i prezzi</button><button class="opt">Decisione dell’impresa: macro; PIL: micro</button></div>
+  <div class="card quiz-q"><span class="question-tag">05 · Ragionamento marginalista</span><p>Per il 20° pezzo, ricavo marginale 18€ e costo marginale 13€. Per il 21°, ricavo marginale 11€ e costo 13€. Che cosa conviene fare?</p><button class="opt">Produrre entrambi: più produzione aumenta sempre il guadagno</button><button class="opt" data-c data-expl="Il 20° pezzo aggiunge 5€ (18−13); il 21° sottrae 2€ (11−13). La decisione si valuta unità marginale per unità marginale.">Produrre il 20° pezzo, ma non il 21°</button><button class="opt">Non produrre nessuno dei due, perché il ricavo scende</button></div>
+  <div class="card quiz-q"><span class="question-tag">06 · Modello e sistema</span><p>Analisti usano equazioni semplificate per prevedere i consumi in un paese dove prevalgono imprese private e prezzi di mercato. Quale distinzione è corretta?</p><button class="opt" data-c data-expl="Le equazioni e ipotesi costituiscono il modello usato per analizzare la realtà. L’organizzazione concreta del paese è il sistema economico.">Le equazioni sono un modello; l’organizzazione del paese è un sistema economico</button><button class="opt">Le equazioni sono il sistema; il capitalismo è il modello</button><button class="opt">Modello e sistema indicano entrambi le equazioni</button></div>
+  <div class="card quiz-q"><span class="question-tag">07 · Fallimento del mercato</span><p>Una fabbrica non paga i danni causati dall’inquinamento ai residenti. Quale analisi è più completa?</p><button class="opt">Il prezzo coordina il mercato, quindi non c’è inefficienza</button><button class="opt" data-c data-expl="Il danno imposto a terzi è un’esternalità: parte dei costi resta fuori dal prezzo. Regole ambientali possono correggere il problema, ma anche l’intervento va valutato per costi ed effetti.">È un’esternalità; regole ambientali possono correggerla, con possibili costi e limiti</button><button class="opt">È solo costo opportunità dell’impresa</button></div>
+  <div class="card quiz-q"><span class="question-tag">08 · Scuole economiche</span><p>Durante una recessione lo Stato aumenta la spesa pubblica per sostenere la domanda. Quale approccio lo giustifica più direttamente?</p><button class="opt">Monetarista: ridurre la quantità di moneta è la risposta principale</button><button class="opt" data-c data-expl="L’approccio keynesiano sostiene la domanda tramite spesa pubblica. Il monetarismo enfatizza invece la quantità di moneta e il controllo dell’inflazione.">Keynesiano: la spesa pubblica può sostenere la domanda</button><button class="opt">Classico: il valore dipende dal costo di produzione</button></div>
+  <div class="card quiz-q"><span class="question-tag">09 · Produttività e tenore di vita</span><p>Due paesi hanno popolazioni simili. In A, competenze e macchinari permettono di produrre più beni per ora lavorata. Quale conclusione è fondata?</p><button class="opt">Il PIL pro capite di A deve scendere perché si lavorano meno ore</button><button class="opt">La produttività non è collegata ai redditi</button><button class="opt" data-c data-expl="La produttività accresce la capacità di produrre e tende a sostenere redditi e tenore di vita. Il PIL pro capite è una media utile, ma non mostra distribuzione del reddito o tutti gli aspetti del benessere.">La maggiore produttività può sostenere redditi e tenore di vita, ma il PIL pro capite non racconta tutto</button></div>
+  <div class="card quiz-q"><span class="question-tag">10 · Inflazione e occupazione</span><p>Una politica restrittiva riduce la domanda per frenare l’aumento dei prezzi. Quale effetto di breve periodo è coerente con il trade-off studiato?</p><button class="opt">La disoccupazione deve scendere automaticamente quando rallentano i prezzi</button><button class="opt" data-c data-expl="Nel breve periodo una domanda più debole può rallentare prezzi e produzione, riducendo la domanda di lavoro. È un possibile trade-off, non un esito automatico in ogni situazione.">La disoccupazione può aumentare mentre si cerca di frenare l’inflazione</button><button class="opt">Prezzi e disoccupazione devono sempre scendere insieme</button></div>
+  <div class="card written-q"><span class="question-tag">PROVA SCRITTA · Applicazione</span><p><strong>Un’impresa acquista con un prestito un macchinario da 12.000€, da usare per sei anni. Spiega le fasi gestionali, classifica il fattore, calcola l’ammortamento lineare a valore residuo zero e indica un costo opportunità.</strong></p><button class="reveal" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Mostra una possibile risposta</button><div class="answer">Il prestito è <strong>finanziamento</strong>; l’acquisto è <strong>investimento/impiego</strong>. È un fattore <strong>materiale e strutturale</strong>. Ammortamento annuo: 12.000 ÷ 6 = <strong>2.000€</strong>. Il costo opportunità è la migliore alternativa a cui si rinuncia usando quei fondi, per esempio acquistare un altro fattore o ridurre il debito.</div></div>
+  <div class="card written-q"><span class="question-tag">PROVA SCRITTA · Argomentazione</span><p><strong>Spiega l’utilità del modello marginalista per un’impresa e discutine due limiti nell’analisi dei mercati reali.</strong></p><button class="reveal" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Mostra una possibile risposta</button><div class="answer">Aiuta a rappresentare il confronto tra costi e benefici di una scelta aggiuntiva, assumendo decisioni razionali e valore soggettivo. Le previsioni possono essere incerte con monopoli o lock-in, informazioni incomplete e comportamenti non sempre razionali. Perciò si confronta il modello con i dati e si esplicitano le ipotesi.</div></div>
+</section>
+
+<!-- ==================== QUIZ ==================== -->
+<section id="quiz">
+  <h2><span class="num">↻</span> Ripasso base · domande rapide</h2>
+
+  <div class="card quiz-q">
+    <p>Un supermercato è un'azienda…</p>
+    <button class="opt" data-c>Commerciale</button>
+    <button class="opt">Industriale</button>
+    <button class="opt">Di servizi</button>
+  </div>
+
+  <div class="card quiz-q">
+    <p>Un macchinario usato per 10 anni è un fattore produttivo…</p>
+    <button class="opt">Di esercizio</button>
+    <button class="opt" data-c>Strutturale</button>
+    <button class="opt">Immaterial</button>
+  </div>
+
+  <div class="card quiz-q">
+    <p>Nel ciclo di gestione aziendale, l'acquisizione dei fattori produttivi si chiama…</p>
+    <button class="opt">Finanziamento</button>
+    <button class="opt" data-c>Investimento (impiego)</button>
+    <button class="opt">Vendita</button>
+  </div>
+
+  <div class="card quiz-q">
+    <p>Secondo il modello marxista, il profitto nasce da…</p>
+    <button class="opt">Il costo di produzione</button>
+    <button class="opt">La spesa pubblica</button>
+    <button class="opt" data-c>Il plusvalore sottratto ai lavoratori</button>
+  </div>
+
+  <div class="card quiz-q">
+    <p>Il modello che propone l'intervento dello Stato con la spesa pubblica è…</p>
+    <button class="opt" data-c>Keynesiano</button>
+    <button class="opt">Monetarista</button>
+    <button class="opt">Classico</button>
+  </div>
+
+  <div class="card quiz-q">
+    <p>Il "costo-opportunità" (principio 2) significa che…</p>
+    <button class="opt">Il costo di un bene è sempre il suo prezzo in euro</button>
+    <button class="opt" data-c>Il costo di qualcosa è ciò a cui si rinuncia per ottenerla</button>
+    <button class="opt">I costi fissi superano sempre i costi variabili</button>
+  </div>
+
+  <div class="card quiz-q">
+    <p>Secondo il modello marginalista, il punto ottimale si raggiunge quando…</p>
+    <button class="opt">Il guadagno è massimo</button>
+    <button class="opt" data-c>Ricavo marginale e costo marginale sono uguali</button>
+    <button class="opt">L'utilità marginale è massima</button>
+  </div>
+
+  <div class="card">
+    <p><strong>Domanda aperta:</strong> cos'è l'ammortamento?</p>
+    <button class="reveal" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Mostra risposta</button>
+    <div class="answer">La ripartizione del valore di un fattore produttivo <strong>strutturale</strong> lungo gli anni di utilizzo. E.g. PC da 1000€ per 5 anni → 200€/anno.</div>
+  </div>
+
+  <div class="card">
+    <p><strong>Domanda aperta:</strong> spiega il trade-off inflazione ↔ disoccupazione (principio 10).</p>
+    <button class="reveal" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Mostra risposta</button>
+    <div class="answer">Nel breve termine: ridurre l'inflazione (es. alzando i tassi di interesse) tende ad aumentare la disoccupazione; stimolare l'economia riduce la disoccupazione ma fa salire i prezzi.</div>
+  </div>
+</section>
+
+</main>
+
+<footer>Generato dagli appunti in <code>gpoi-principi/</code> · in bocca al lupo per la verifica 🍀</footer>
+
+<script>
+  let correctCount = 0;
+  let answeredCount = 0;
+  const hardQuiz = document.querySelector('#simulazione');
+  const updateQuizScore = () => {
+    if (!hardQuiz) return;
+    hardQuiz.querySelector('#score').textContent = correctCount;
+    hardQuiz.querySelector('#progress').textContent = answeredCount + ' risposte date';
+  };
+  document.querySelectorAll('.quiz-q').forEach(q => {
+    q.querySelectorAll('button.opt').forEach(b => {
+      b.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = "1";
+        if (hardQuiz && hardQuiz.contains(q)) answeredCount++;
+        const feedback = document.createElement('div');
+        feedback.className = 'quiz-feedback';
+        feedback.setAttribute('role', 'status');
+        if (b.hasAttribute('data-c')) {
+          b.classList.add('correct');
+          feedback.classList.add('good');
+          feedback.textContent = '✓ Risposta corretta. ' + (b.dataset.expl || '');
+          if (hardQuiz && hardQuiz.contains(q)) correctCount++;
+        }
+        else {
+          b.classList.add('wrong');
+          const correct = q.querySelector('[data-c]');
+          correct.classList.add('correct');
+          feedback.classList.add('bad');
+          feedback.textContent = '✕ Rivedi la risposta: ' + correct.textContent + (correct.dataset.expl ? ' — ' + correct.dataset.expl : '');
+        }
+        q.appendChild(feedback);
+        updateQuizScore();
+      });
+    });
+  });
+  const resetQuiz = document.querySelector('#reset-quiz');
+  if (resetQuiz) resetQuiz.addEventListener('click', () => {
+    hardQuiz.querySelectorAll('.quiz-q').forEach(q => { delete q.dataset.done; q.querySelectorAll('.opt').forEach(b => b.classList.remove('correct', 'wrong')); q.querySelector('.quiz-feedback')?.remove(); });
+    correctCount = 0; answeredCount = 0; updateQuizScore();
+  });
+</script>
+
+</body>
+</html>
